@@ -6,8 +6,4 @@
     <AssemblyName>F1GestLib</AssemblyName>
   </PropertyGroup>
 
-  <ItemGroup>
-    <Folder Include="BusinessLogic\Entities\" />
-  </ItemGroup>
-
 </Project>
