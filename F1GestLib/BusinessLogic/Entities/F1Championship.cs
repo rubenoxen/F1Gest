@@ -6,7 +6,17 @@ using System.Threading.Tasks;
 
 namespace F1Gest.Entities
 {
-    public partial class F1championship
+    public partial class F1Championship
     {
+        public F1Championship()
+        {
+            Races = new List<Race>();
+        }
+
+        public F1Championship(string regulation, int year) : this()
+        {
+            this.Regulation = regulation;
+            this.Year = year;
+        }
     }
 }
