@@ -15,7 +15,7 @@ namespace F1Gest.Entities
             Penalties = new List<Penalty>();
             Status = ResultStatus.None;
         }
-        public Participation(Contract Contract, Race Race) : this()
+        public Participation(Contract contract, Race race) : this()
         {
             Contract = contract;
             Race = race;
