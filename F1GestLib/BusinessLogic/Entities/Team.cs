@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace F1Gest.Entities
 {
-    internal class Team
+    public partial class Team
     {
 
         public Team()
@@ -19,4 +19,5 @@ namespace F1Gest.Entities
             this.Name = Name;
             this.TeamPrincipal = TeamPrincipal;
         }
+    }
 }

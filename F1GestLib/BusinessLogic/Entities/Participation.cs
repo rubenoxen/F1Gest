@@ -19,6 +19,7 @@ namespace F1Gest.Entities
             this.FinalRacePosition = FinalRacePosition;
             this.Points = Points;
             this.RaceTime = RaceTime;
-            this.Status = Status; 
+            this.Status = Status;
         }
+    }
 }

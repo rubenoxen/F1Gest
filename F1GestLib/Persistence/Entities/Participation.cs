@@ -37,12 +37,12 @@ namespace F1Gest.Entities
             get; set;
         }
 
-        public virtual ICollections<Event> Events
+        public virtual ICollection<Event> Events
         {
             get; set;
         }
 
-        public virtual ICollections<Penalty> Penalties
+        public virtual ICollection<Penalty> Penalties
         {
             get; set;
         }

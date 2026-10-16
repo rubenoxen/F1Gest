@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace F1Gest.Entities
 {
-    internal class Team
+    punlic partial class Team
     {
         public String Headquarter {
             get; set; 
@@ -20,7 +20,7 @@ namespace F1Gest.Entities
             get; set; 
         }
 
-        public virtual ICollections<Contract> Contracts {  
+        public virtual ICollection<Contract> Contracts {  
             get; set; 
         }
         
