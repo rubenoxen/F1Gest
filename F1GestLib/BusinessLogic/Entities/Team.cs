@@ -6,7 +6,18 @@ using System.Threading.Tasks;
 
 namespace F1Gest.Entities
 {
-    internal class Team
+    public partial class Team
     {
+
+        public Team()
+        {
+            Contracts = new List<Contract>();
+        }
+        public Team(string headquarter, string name, string teamPrincipal) : this()
+        {
+            this.Headquarter = headquarter;
+            this.Name = name;
+            this.TeamPrincipal = teamPrincipal;
+        }
     }
 }
