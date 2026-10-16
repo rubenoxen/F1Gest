@@ -13,13 +13,12 @@ namespace F1Gest.Entities
         {
             Events = new List<Event>();
             Penalties = new List<Penalty>();
+            Status = ResultStatus.None;
         }
-        public Participation(int FinalRacePosition, int Points, DateTime RaceTime, ResultStatus Status, Contract Contract, Race Race)
+        public Participation(Contract Contract, Race Race) : this()
         {
-            this.FinalRacePosition = FinalRacePosition;
-            this.Points = Points;
-            this.RaceTime = RaceTime;
-            this.Status = Status;
+            Contract = contract;
+            Race = race;
         }
     }
 }

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace F1Gest.Entities
 {
-    punlic partial class Team
+    public partial class Team
     {
         public String Headquarter {
             get; set; 

@@ -13,11 +13,11 @@ namespace F1Gest.Entities
         {
             Contracts = new List<Contract>();
         }
-        public Team(string Headquarter, string Name, string TeamPrincipal)
+        public Team(string headquarter, string name, string teamPrincipal) : this()
         {
-            this.Headquarter = Headquarter;
-            this.Name = Name;
-            this.TeamPrincipal = TeamPrincipal;
+            this.Headquarter = headquarter;
+            this.Name = name;
+            this.TeamPrincipal = teamPrincipal;
         }
     }
 }

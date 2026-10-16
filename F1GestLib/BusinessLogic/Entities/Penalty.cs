@@ -8,13 +8,17 @@ namespace F1Gest.Entities
 {
     public partial class Penalty
     {
-        public Penalty() { }
+        public Penalty() 
+        { 
+            ServedDuringRace = false;
+        }
 
-        public Penalty(PenaltyApplication Application, Boolean ServedDuringRace, PenaltyType Type, Noted NotedEvent, Participation Participation)
+        public Penalty(PenaltyApplication application, PenaltyType type, Noted notedEvent, Participation participation) : this()
         {
-            this.Application = Application;
-            this.ServedDuringRace = ServedDuringRace;
-            this.Type = Type;
+            Application = application;
+            Type = type;
+            NotedEvent = notedEvent;
+            Participation = participation;
         }
     }
 }
