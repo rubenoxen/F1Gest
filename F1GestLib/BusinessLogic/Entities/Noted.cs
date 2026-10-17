@@ -13,7 +13,7 @@ namespace F1Gest.Entities
             Investigated = UnderInvestigation.None;
         }
 
-        public Noted(string description, int lap, DateTime timeStamp, Race race, IncidentType incidentType)
+        public Noted(string description, int lap, DateTime timeStamp, IncidentType incidentType, Race race)
             : base(description, lap, timeStamp, race)
         {
             this.IncidentType = incidentType;
