@@ -8,5 +8,12 @@ namespace F1Gest.Entities
 {
     public partial class Noted
     {
+        public Noted() : base(){}
+        public Noted(string description, int lap, DateTime timeStamp, Race race, IncidentType incidentType, UnderInvestigation investigated)
+            : base(description, lap, timeStamp, race)
+        {
+            this.IncidentType = incidentType;
+            this.Investigated = investigated;
+        }
     }
 }
