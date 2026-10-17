@@ -14,6 +14,6 @@ namespace F1Gest.Entities
         public int Lap { get; set; }
         
         public virtual ICollection<Participation> InvolvedParticipants { get; set; }
-        public virtual Race race { get; set; }
+        public virtual Race Race { get; set; }
     }
 }

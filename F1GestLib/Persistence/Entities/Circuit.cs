@@ -10,5 +10,7 @@ namespace F1Gest.Entities
         public string Name { get; set; }
         public double Kms { get; set; }
         public string Country { get; set; }
+
+        public virtual ICollection<Race> Races { get; set; }
     }
 }
