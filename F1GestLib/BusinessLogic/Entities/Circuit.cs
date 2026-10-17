@@ -6,6 +6,15 @@ using System.Threading.Tasks;
 
 namespace F1Gest.Entities
 {
-    public partial class Circuit    {
+    public partial class Circuit
+    {
+        public Circuit(){ Races = new List<Race>(); }
+        public Circuit(string country, double kms, string name) : this()
+        {
+            this.Country = country;
+            this.Kms = kms;
+            this.Name = name;
+        }
+
     }
 }
