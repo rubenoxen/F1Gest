@@ -3,11 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
 
 namespace F1Gest.Entities
 {
     public partial class Race
     {
+        [Key]
         public int Id
         {
             get;
@@ -25,6 +27,8 @@ namespace F1Gest.Entities
             get;
             set;
         }
+
+        [Required]
         public virtual F1Championship Championship
         {
             get;
@@ -37,6 +41,7 @@ namespace F1Gest.Entities
             set;
         }
 
+        [Required]
         public virtual Circuit Circuit
         {
             get;
