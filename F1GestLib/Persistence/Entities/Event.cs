@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
 
 namespace F1Gest.Entities
 {
@@ -12,8 +13,16 @@ namespace F1Gest.Entities
         public string Description { get; set; }
         public int Id { get; set; }
         public int Lap { get; set; }
-        
+
         public virtual ICollection<Participation> InvolvedParticipants { get; set; }
+
+        [Required]
         public virtual Race Race { get; set; }
+
+        public void AddParticipant(Participation aParticipation)
+        {
+            InvolvedParticipants.Add(aParticipation);
+            aParticipation.Events.Add(this);
+        }
     }
 }
