@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations
 
 namespace F1Gest.Entities
 {
@@ -12,6 +13,7 @@ namespace F1Gest.Entities
             get; set; 
         }
 
+        [Key]
         public String Name {
             get; set; 
         }
