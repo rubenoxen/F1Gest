@@ -21,7 +21,7 @@ namespace F1Gest.Entities
             get; set;
         }
 
-        public DateTime RaceTime { 
+        public DateTime? RaceTime { 
             get; set;
         }
 
