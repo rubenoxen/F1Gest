@@ -18,11 +18,5 @@ namespace F1Gest.Entities
 
         [Required]
         public virtual Race Race { get; set; }
-
-        public void AddParticipant(Participation aParticipation)
-        {
-            InvolvedParticipants.Add(aParticipation);
-            aParticipation.Events.Add(this);
-        }
     }
 }
