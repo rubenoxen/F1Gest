@@ -25,7 +25,6 @@ namespace F1Gest.Entities
         public void AddParticipant(Participation aParticipation)
         {
             InvolvedParticipants.Add(aParticipation);
-            aParticipation.Events.Add(this);
         }
     }
 }
