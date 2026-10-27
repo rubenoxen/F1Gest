@@ -12,6 +12,7 @@ namespace F1Gest.Entities
         {
             InvolvedParticipants = new List<Participation>();
         }
+
         public Event(string description, int lap, DateTime timeStamp, Race race) : this()
         {
             this.Description = description;
@@ -19,6 +20,12 @@ namespace F1Gest.Entities
             this.TimeStamp = timeStamp;
 
             this.Race = race;
+        }
+
+        public void AddParticipant(Participation aParticipation)
+        {
+            InvolvedParticipants.Add(aParticipation);
+            aParticipation.Events.Add(this);
         }
     }
 }
