@@ -141,6 +141,15 @@ namespace F1Gest.Services
         //
         // Resto de métodos necesarios para el servicio
         //
-
+        public void AddDriver(Driver driver)
+        {
+            // Restricción: No puede haber dos conductores con el mismo codigo
+            if (dal.GetById<Driver>(driver.Code) == null)
+            {
+                dal.Insert<Driver>(driver);
+                dal.Commit();
+            }
+            else throw new ServiceException("Driver with Code " + driver.Code + " already exists");
+        }
     }
 }

@@ -22,6 +22,6 @@ namespace F1Gest.Services
         //
         // A partir de aquí los necesarios para los CU solicitados
         //
-		
+        void AddDriver(Driver driver);
     }
 }
