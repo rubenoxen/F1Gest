@@ -22,6 +22,13 @@ namespace F1Gest.Services
         //
         // A partir de aquí los necesarios para los CU solicitados
         //
-		
+
+        //CU1
+        void AddDriver(Driver driver);
+
+        //CU2
+        IList<Team> GetAllTeams();
+        IList<Driver> GetDriversWithoutTeamToday();
+        void HireDriver(Driver driver, Team team, DateTime start, DateTime endContract, DriverRole role);
     }
 }
