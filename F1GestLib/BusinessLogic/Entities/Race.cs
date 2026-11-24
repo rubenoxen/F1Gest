@@ -56,5 +56,13 @@ namespace F1Gest.Entities
                 Contract c = d.GetActiveContract(now);
                 return c != null && TeamHasRoom(c.Team);
             });
+
+        //CU6
+        public IEnumerable<Noted> GetInvestigatedEventsPendingPenalty() =>
+            Events
+                .OfType<Noted>()
+                .Where(n => n.IsInvestigatedPendingPenalty())
+                .OrderBy(n => n.TimeStamp)
+                .ToList();
     }
 }

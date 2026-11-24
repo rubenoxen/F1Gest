@@ -19,5 +19,27 @@ namespace F1Gest.Entities
             this.IncidentType = incidentType;
             this.Investigated = UnderInvestigation.None;
         }
+
+        // CU 6 y CU 7
+        public bool IsInvestigatedPendingPenalty()
+        {
+            return Investigated == UnderInvestigation.Yes && Penalty == null;
+        }
+
+        public bool IsParticipantInvolved(Participation participation)
+        {
+            return participation != null && InvolvedParticipants.Any(p => p.Id == participation.Id);
+        }
+
+        public void AssignPenalty(Penalty penalty)
+        {
+            this.Penalty = penalty;
+            penalty.NotedEvent = this;
+
+            if (penalty.Participation?.Penalties != null && !penalty.Participation.Penalties.Contains(penalty))
+            {
+                penalty.Participation.Penalties.Add(penalty);
+            }
+        }
     }
 }
