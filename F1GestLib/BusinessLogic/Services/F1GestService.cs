@@ -142,5 +142,51 @@ namespace F1Gest.Services
         // Resto de métodos necesarios para el servicio
         //
 
+        //CU1
+        public void AddDriver(Driver driver)
+        {
+            // Restricción: No puede haber dos conductores con el mismo codigo
+            if (dal.GetById<Driver>(driver.Code) == null)
+            {
+                dal.Insert<Driver>(driver);
+                dal.Commit();
+            }
+            else throw new ServiceException("Driver with Code " + driver.Code + " already exists");
+        }
+
+        //CU2
+        private bool HasActiveContractToday(Driver driver)
+        {
+            return driver.Contracts.Any(c => c.Start.Date <= DateTime.Today && DateTime.Today <= c.EndContract.Date);
+        }
+
+        public IList<Team> GetAllTeams()
+        {
+            return new List<Team>(dal.GetAll<Team>());
+        }
+
+        public IList<Driver> GetDriversWithoutTeamToday()
+        {
+            List<Driver> result = new List<Driver>();
+            foreach (Driver d in new List<Driver>(dal.GetAll<Driver>()))
+            {
+                if (!HasActiveContractToday(d))
+                    result.Add(d);
+            }
+            return result;
+        }
+
+        public void HireDriver(Driver driver, Team team, DateTime start, DateTime endContract, DriverRole role)
+        {
+            if (start.Date > DateTime.Today || endContract.Date < DateTime.Today)
+                throw new ServiceException("Contract dates must include today");
+
+            if (HasActiveContractToday(driver))
+                throw new ServiceException("Driver already has a team today");
+
+            Contract contract = new Contract(endContract, role, start, driver, team);
+            dal.Insert<Contract>(contract);
+            dal.Commit();
+        }
     }
 }
