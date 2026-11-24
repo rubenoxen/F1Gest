@@ -188,5 +188,62 @@ namespace F1Gest.Services
             dal.Insert<Contract>(contract);
             dal.Commit();
         }
+
+        //CU3
+        public IEnumerable<Race> GetUpcomingRaces()
+        {
+            DateTime now = DateTime.Now;
+            return dal.GetWhere<Race>(r => r.Date > now).OrderBy(r => r.Date);
+        }
+
+        public IEnumerable<Driver> GetRegisteredDrivers(Race race) =>
+            race.RegisteredDrivers.OrderBy(d => d.Code);
+
+        public IEnumerable<Driver> GetDriversAvailableForRace(Race race) =>
+            race.GetAvailableDrivers(dal.GetAll<Driver>(), DateTime.Now)
+                .OrderBy(d => d.Code);
+
+        public void RegisterDriverInRace(Race race, Driver driver)
+        {
+            DateTime now = DateTime.Now;
+
+            if (!race.IsUpcoming(now))
+                throw new ServiceException("The race has already taken place.");
+
+            Contract contract = driver.GetActiveContract(now);
+            if (contract == null)
+                throw new ServiceException("The driver has no active contract.");
+
+            if (race.HasDriver(driver))
+                throw new ServiceException("The driver is already registered in this race.");
+
+            if (!race.TeamHasRoom(contract.Team))
+                throw new ServiceException("The team already has two drivers in this race.");
+
+            dal.Insert<Participation>(new Participation(contract, race));
+            dal.Commit();
+        }
+
+        public void UnregisterDriverFromRace(Race race, Driver driver)
+        {
+            if (!race.IsUpcoming(DateTime.Now))
+                throw new ServiceException("The race has already taken place.");
+
+            Participation p = race.GetParticipationOf(driver);
+            if (p == null)
+                throw new ServiceException("The driver is not registered in this race.");
+
+            dal.Delete<Participation>(p);
+            dal.Commit();
+        }
+
+        //CU8
+        public IEnumerable<Penalty> GetPenalizedEvents(Race race)
+        {
+            return dal.GetWhere<Penalty>(p => p.NotedEvent.Race.Date == race.Date
+                                           && p.Type != PenaltyType.NoFurtherAction
+                                           && p.Application != PenaltyApplication.None)
+                      .OrderBy(p => p.NotedEvent.TimeStamp);
+        }
     }
 }

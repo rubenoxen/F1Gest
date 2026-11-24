@@ -22,5 +22,12 @@ namespace F1Gest.Entities
 
             Contracts = new List<Contract>();
         }
+
+        public Contract GetActiveContract(DateTime date) =>
+           Contracts.FirstOrDefault(c => c.IsActiveOn(date));
+
+        public bool HasActiveContract(DateTime date) =>
+            GetActiveContract(date) != null;
+
     }
 }
