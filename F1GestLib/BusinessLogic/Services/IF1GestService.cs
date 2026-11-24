@@ -36,16 +36,17 @@ namespace F1Gest.Services
         void RegisterDriverInRace(Race race, Driver driver);
         void UnregisterDriverFromRace(Race race, Driver driver);
 
-        //CU5
+        //CU4
         List<Participation> GetParticipationsOfRace(Race race);
         void AddEvent(Race race, List<Participation> participants, DateTime timeStamp,
                       string description, int lap, IncidentType type);
 
-        //CU6
-        ist<Noted> GetNotedPendingReview(Race race);
+        //CU5
+        List<Noted> GetNotedPendingReview(Race race);
         void ReviewNoted(Noted noted, bool mustInvestigate);
 
         // CU 8
         IEnumerable<Penalty> GetPenalizedEvents(Race race);
+    }
     }
 }
