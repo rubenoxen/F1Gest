@@ -21,5 +21,40 @@ namespace F1Gest.Entities
             this.Championship = championship;
             this.Circuit = circuit;
         }
+
+        //CU3
+
+        
+        // Indica si la carrera aún no se ha disputado
+        public bool IsUpcoming(DateTime now) => Date > now;
+
+        
+        // Indica si el piloto ya está inscrito en la carrera
+        public bool HasDriver(Driver d) =>
+            Participations.Any(p => p.Contract.Driver == d);
+
+        // Indica si el equipo aún puede inscribir pilotos (máximo 2 por carrera)
+        public bool TeamHasRoom(Team t) =>
+            Participations.Count(p => p.Contract.Team == t) < 2;
+
+       
+        // Pilotos inscritos en la carrera
+        public IEnumerable<Driver> RegisteredDrivers =>
+            Participations.Select(p => p.Contract.Driver);
+
+        
+        // Participación del piloto en la carrera, o null si no está inscrito
+        public Participation GetParticipationOf(Driver d) =>
+            Participations.FirstOrDefault(p => p.Contract.Driver == d);
+
+
+        // Pilotos no inscritos, con contrato en vigor y cuyo equipo tiene hueco
+        public IEnumerable<Driver> GetAvailableDrivers(IEnumerable<Driver> allDrivers, DateTime now) =>
+            allDrivers.Where(d =>
+            {
+                if (HasDriver(d)) return false;
+                Contract c = d.GetActiveContract(now);
+                return c != null && TeamHasRoom(c.Team);
+            });
     }
 }

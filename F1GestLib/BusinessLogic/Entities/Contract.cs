@@ -26,5 +26,8 @@ namespace F1Gest.Entities
 
             Participations = new List<Participation>();
         }
+
+        public bool IsActiveOn(DateTime date) =>
+            Start.Date <= date.Date && date.Date <= EndContract.Date;
     }
 }
