@@ -56,5 +56,14 @@ namespace F1Gest.Entities
                 Contract c = d.GetActiveContract(now);
                 return c != null && TeamHasRoom(c.Team);
             });
+
+        //CU4
+
+        
+        public bool IsValidLap(int lap) => lap >= 0 && lap <= Laps;
+
+        
+        public bool HasParticipation(Participation participation) =>
+            Participations.Contains(participation);
     }
 }

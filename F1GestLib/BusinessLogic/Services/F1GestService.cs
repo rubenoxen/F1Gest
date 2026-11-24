@@ -237,6 +237,57 @@ namespace F1Gest.Services
             dal.Commit();
         }
 
+        //CU4
+        public List<Participation> GetParticipationsOfRace(Race race)
+        {
+            return race.Participations.ToList();
+        }
+
+        public void AddEvent(Race race, List<Participation> participants, DateTime timeStamp,
+                             string description, int lap, IncidentType type)
+        {
+            if (string.IsNullOrWhiteSpace(description))
+                throw new ServiceException("The description cannot be empty.");
+            if (!race.IsValidLap(lap))
+                throw new ServiceException("The lap is not valid for this race.");
+            if (participants.Count == 0)
+                throw new ServiceException("At least one driver must be involved.");
+
+            Event ev;
+            if (type == IncidentType.None)
+                ev = new Event(description, lap, timeStamp, race);
+            else
+                ev = new Noted(description, lap, timeStamp, type, race);
+
+            foreach (Participation p in participants)
+            {
+                if (!race.HasParticipation(p))
+                    throw new ServiceException("The driver does not participate in this race.");
+                ev.AddParticipant(p);
+            }
+
+            dal.Insert<Event>(ev);
+            dal.Commit();
+        }
+
+        //CU5
+        public List<Noted> GetNotedPendingReview(Race race)
+        {
+            return dal.GetAll<Noted>()
+                      .Where(n => n.Race == race && n.IsPendingReview())
+                      .OrderBy(n => n.TimeStamp)
+                      .ToList();
+        }
+
+        public void ReviewNoted(Noted noted, bool mustInvestigate)
+        {
+            if (!noted.IsPendingReview())
+                throw new ServiceException("This event has already been reviewed.");
+
+            noted.Review(mustInvestigate);
+            dal.Commit();
+        }
+
         //CU8
         public IEnumerable<Penalty> GetPenalizedEvents(Race race)
         {

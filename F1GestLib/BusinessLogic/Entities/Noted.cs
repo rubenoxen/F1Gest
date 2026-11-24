@@ -19,5 +19,18 @@ namespace F1Gest.Entities
             this.IncidentType = incidentType;
             this.Investigated = UnderInvestigation.None;
         }
+
+        public bool IsPendingReview()
+        {
+            return Investigated == UnderInvestigation.None;
+        }
+
+        public void Review(bool mustInvestigate)
+        {
+            if (mustInvestigate)
+                Investigated = UnderInvestigation.Yes;
+            else
+                Investigated = UnderInvestigation.NotNecessary;
+        }
     }
 }
