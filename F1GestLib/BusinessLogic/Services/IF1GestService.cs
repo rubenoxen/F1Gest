@@ -32,13 +32,13 @@ namespace F1Gest.Services
         void HireDriver(Driver driver, Team team, DateTime start, DateTime endContract, DriverRole role);
 
         // CU 3
-        IEnumerable<Race> GetUpcomingRaces();
-        IEnumerable<Driver> GetRegisteredDrivers(Race race);
-        IEnumerable<Driver> GetDriversAvailableForRace(Race race);
+        IList<Race> GetUpcomingRaces();
+        IList<Driver> GetRegisteredDrivers(Race race);
+        IList<Driver> GetDriversAvailableForRace(Race race);
         void RegisterDriverInRace(Race race, Driver driver);
         void UnregisterDriverFromRace(Race race, Driver driver);
 
         // CU 8
-        IEnumerable<Penalty> GetPenalizedEvents(Race race);
+        IList<Penalty> GetPenalizedEvents(Race race);
     }
 }

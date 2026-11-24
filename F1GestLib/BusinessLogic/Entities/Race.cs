@@ -31,30 +31,30 @@ namespace F1Gest.Entities
         
         // Indica si el piloto ya está inscrito en la carrera
         public bool HasDriver(Driver d) =>
-            Participations.Any(p => p.Contract.Driver == d);
+            Participations.Any(p => p.Contract.Driver.Code == d.Code);
 
         // Indica si el equipo aún puede inscribir pilotos (máximo 2 por carrera)
         public bool TeamHasRoom(Team t) =>
-            Participations.Count(p => p.Contract.Team == t) < 2;
+            Participations.Count(p => p.Contract.Team.Name == t.Name) < 2;
 
        
         // Pilotos inscritos en la carrera
-        public IEnumerable<Driver> RegisteredDrivers =>
-            Participations.Select(p => p.Contract.Driver);
+        public IList<Driver> GetRegisteredDrivers() =>
+            Participations.Select(p => p.Contract.Driver).ToList();
 
         
         // Participación del piloto en la carrera, o null si no está inscrito
         public Participation GetParticipationOf(Driver d) =>
-            Participations.FirstOrDefault(p => p.Contract.Driver == d);
+            Participations.FirstOrDefault(p => p.Contract.Driver.Code == d.Code);
 
 
         // Pilotos no inscritos, con contrato en vigor y cuyo equipo tiene hueco
-        public IEnumerable<Driver> GetAvailableDrivers(IEnumerable<Driver> allDrivers, DateTime now) =>
+        public IList<Driver> GetAvailableDrivers(IEnumerable<Driver> allDrivers, DateTime now) =>
             allDrivers.Where(d =>
             {
                 if (HasDriver(d)) return false;
                 Contract c = d.GetActiveContract(now);
                 return c != null && TeamHasRoom(c.Team);
-            });
+            }).ToList();
     }
 }

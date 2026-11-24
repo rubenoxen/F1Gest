@@ -190,18 +190,23 @@ namespace F1Gest.Services
         }
 
         //CU3
-        public IEnumerable<Race> GetUpcomingRaces()
+        public IList<Race> GetUpcomingRaces()
         {
             DateTime now = DateTime.Now;
-            return dal.GetWhere<Race>(r => r.Date > now).OrderBy(r => r.Date);
+            return dal.GetWhere<Race>(r => r.Date > now)
+                      .OrderBy(r => r.Date)
+                      .ToList();
         }
 
-        public IEnumerable<Driver> GetRegisteredDrivers(Race race) =>
-            race.RegisteredDrivers.OrderBy(d => d.Code);
+        public IList<Driver> GetRegisteredDrivers(Race race) =>
+             race.GetRegisteredDrivers()
+                 .OrderBy(d => d.Code)
+                 .ToList();
 
-        public IEnumerable<Driver> GetDriversAvailableForRace(Race race) =>
-            race.GetAvailableDrivers(dal.GetAll<Driver>(), DateTime.Now)
-                .OrderBy(d => d.Code);
+        public IList<Driver> GetDriversAvailableForRace(Race race) =>
+            race.GetAvailableDrivers(new List<Driver>(dal.GetAll<Driver>()), DateTime.Now)
+                .OrderBy(d => d.Code)
+                .ToList();
 
         public void RegisterDriverInRace(Race race, Driver driver)
         {
@@ -238,12 +243,13 @@ namespace F1Gest.Services
         }
 
         //CU8
-        public IEnumerable<Penalty> GetPenalizedEvents(Race race)
+        public IList<Penalty> GetPenalizedEvents(Race race)
         {
-            return dal.GetWhere<Penalty>(p => p.NotedEvent.Race.Date == race.Date
+            return dal.GetWhere<Penalty>(p => p.NotedEvent.Race.Id == race.Id
                                            && p.Type != PenaltyType.NoFurtherAction
                                            && p.Application != PenaltyApplication.None)
-                      .OrderBy(p => p.NotedEvent.TimeStamp);
+                      .OrderBy(p => p.NotedEvent.TimeStamp)
+                      .ToList();
         }
     }
 }
