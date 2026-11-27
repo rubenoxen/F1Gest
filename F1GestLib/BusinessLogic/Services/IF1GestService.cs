@@ -30,5 +30,15 @@ namespace F1Gest.Services
         IList<Team> GetAllTeams();
         IList<Driver> GetDriversWithoutTeamToday();
         void HireDriver(Driver driver, Team team, DateTime start, DateTime endContract, DriverRole role);
+
+        // CU 3
+        IList<Race> GetUpcomingRaces();
+        IList<Driver> GetRegisteredDrivers(Race race);
+        IList<Driver> GetDriversAvailableForRace(Race race);
+        void RegisterDriverInRace(Race race, Driver driver);
+        void UnregisterDriverFromRace(Race race, Driver driver);
+
+        // CU 8
+        IList<Penalty> GetPenalizedEvents(Race race);
     }
 }
