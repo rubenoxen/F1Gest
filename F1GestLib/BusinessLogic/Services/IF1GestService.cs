@@ -19,10 +19,8 @@ namespace F1Gest.Services
         // Necesario para la inicialización de la BD
         void DBInitialization();
 
-        //
         // A partir de aquí los necesarios para los CU solicitados
-        //
-
+        
         //CU1
         void AddDriver(Driver driver);
 
@@ -37,6 +35,15 @@ namespace F1Gest.Services
         IList<Driver> GetDriversAvailableForRace(Race race);
         void RegisterDriverInRace(Race race, Driver driver);
         void UnregisterDriverFromRace(Race race, Driver driver);
+
+        //CU4
+        List<Participation> GetParticipationsOfRace(Race race);
+        void AddEvent(Race race, List<Participation> participants, DateTime timeStamp,
+                      string description, int lap, IncidentType type);
+
+        //CU5
+        List<Noted> GetNotedPendingReview(Race race);
+        void ReviewNoted(Noted noted, bool mustInvestigate);
 
         //CU6
         IEnumerable<Race> GetAllRaces();

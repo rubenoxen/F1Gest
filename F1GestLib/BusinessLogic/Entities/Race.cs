@@ -57,6 +57,19 @@ namespace F1Gest.Entities
                 return c != null && TeamHasRoom(c.Team);
             }).ToList();
 
+        //CU4
+        public bool IsValidLap(int lap) => lap >= 0 && lap <= Laps;
+
+        public bool HasParticipation(Participation participation) =>
+            Participations.Any(p => p.Id == participation.Id);
+
+        //CU5
+        public IList<Noted> GetNotedEventsPendingReview() =>
+            Events.OfType<Noted>()
+                  .Where(n => n.IsPendingReview())
+                  .OrderBy(n => n.TimeStamp)
+                  .ToList();
+
         //CU6
         public IEnumerable<Noted> GetInvestigatedEventsPendingPenalty() =>
             Events

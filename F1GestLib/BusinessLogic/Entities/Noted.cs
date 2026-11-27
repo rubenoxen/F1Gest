@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -18,6 +18,20 @@ namespace F1Gest.Entities
         {
             this.IncidentType = incidentType;
             this.Investigated = UnderInvestigation.None;
+        }
+
+        // CU 5
+        public bool IsPendingReview()
+        {
+            return Investigated == UnderInvestigation.None;
+        }
+
+        public void Review(bool mustInvestigate)
+        {
+            if (mustInvestigate)
+                Investigated = UnderInvestigation.Yes;
+            else
+                Investigated = UnderInvestigation.NotNecessary;
         }
 
         // CU 6 y CU 7
