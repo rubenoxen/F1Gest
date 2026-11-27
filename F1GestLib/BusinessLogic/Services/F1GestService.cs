@@ -242,6 +242,96 @@ namespace F1Gest.Services
             dal.Commit();
         }
 
+        //CU6
+        public IEnumerable<Race> GetAllRaces()
+        {
+            return new List<Race>(dal.GetAll<Race>());
+        }
+
+        public IEnumerable<Noted> GetInvestigatedEventsPendingPenalty(Race race)
+        {
+            if (race == null)
+                throw new ServiceException("Race cannot be null.");
+
+            Race dbRace = dal.GetById<Race>(race.Id);
+            if (dbRace == null)
+                throw new ServiceException("Race does not exist.");
+
+            return dbRace.GetInvestigatedEventsPendingPenalty();
+        }
+
+        public void CloseInvestigationWithoutPenalty(Noted noted)
+        {
+            Noted dbNoted = GetAndValidateInvestigatedNoted(noted);
+
+            Participation targetParticipation = dbNoted.InvolvedParticipants?.FirstOrDefault();
+            if (targetParticipation == null)
+                throw new ServiceException("The investigated event has no involved participants.");
+
+            Penalty noActionPenalty = new Penalty(
+                PenaltyApplication.None,
+                PenaltyType.NoFurtherAction,
+                dbNoted,
+                targetParticipation
+            );
+
+            dbNoted.AssignPenalty(noActionPenalty);
+            dal.Insert<Penalty>(noActionPenalty);
+            dal.Commit();
+        }
+
+        //CU7
+        private Noted GetAndValidateInvestigatedNoted(Noted noted)
+        {
+            if (noted == null)
+                throw new ServiceException("Noted event cannot be null.");
+
+            Noted dbNoted = dal.GetById<Noted>(noted.Id);
+            if (dbNoted == null)
+                throw new ServiceException("Noted event does not exist.");
+
+            if (dbNoted.Investigated != UnderInvestigation.Yes)
+                throw new ServiceException("The event must be under investigation.");
+
+            if (dbNoted.Penalty != null)
+                throw new ServiceException("The event already has a penalty assigned.");
+
+            return dbNoted;
+        }
+
+        public Noted GetInvestigatedEventDetails(Noted noted)
+        {
+            return GetAndValidateInvestigatedNoted(noted);
+        }
+
+        public void PenalizeEvent(Noted noted, Participation participation, PenaltyType type, PenaltyApplication application, bool servedDuringRace)
+        {
+            Noted dbNoted = GetAndValidateInvestigatedNoted(noted);
+
+            if (participation == null)
+                throw new ServiceException("Participation cannot be null.");
+
+            Participation dbParticipation = dal.GetById<Participation>(participation.Id);
+            if (dbParticipation == null)
+                throw new ServiceException("Participation does not exist.");
+
+            if (!dbNoted.IsParticipantInvolved(dbParticipation))
+                throw new ServiceException("The selected driver is not involved in this event.");
+
+            if (type == PenaltyType.NoFurtherAction)
+                throw new ServiceException("A penalty cannot have type NoFurtherAction.");
+
+            if (application == PenaltyApplication.None)
+                throw new ServiceException("Penalty application must be Driver or Team.");
+
+            Penalty penalty = new Penalty(application, type, dbNoted, dbParticipation);
+            penalty.ServedDuringRace = servedDuringRace;
+
+            dbNoted.AssignPenalty(penalty);
+            dal.Insert<Penalty>(penalty);
+            dal.Commit();
+        }
+
         //CU8
         public IList<Penalty> GetPenalizedEvents(Race race)
         {

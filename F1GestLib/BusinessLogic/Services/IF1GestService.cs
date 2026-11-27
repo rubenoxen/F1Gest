@@ -38,6 +38,15 @@ namespace F1Gest.Services
         void RegisterDriverInRace(Race race, Driver driver);
         void UnregisterDriverFromRace(Race race, Driver driver);
 
+        //CU6
+        IEnumerable<Race> GetAllRaces();
+        IEnumerable<Noted> GetInvestigatedEventsPendingPenalty(Race race);
+        void CloseInvestigationWithoutPenalty(Noted noted);
+
+        //CU7
+        Noted GetInvestigatedEventDetails(Noted noted);
+        void PenalizeEvent(Noted noted, Participation participation, PenaltyType type, PenaltyApplication application, bool servedDuringRace);
+
         // CU 8
         IList<Penalty> GetPenalizedEvents(Race race);
     }
