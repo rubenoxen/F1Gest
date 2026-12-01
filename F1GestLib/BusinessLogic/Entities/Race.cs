@@ -71,7 +71,7 @@ namespace F1Gest.Entities
                   .ToList();
 
         //CU6
-        public IEnumerable<Noted> GetInvestigatedEventsPendingPenalty() =>
+        public IList<Noted> GetInvestigatedEventsPendingPenalty() =>
             Events
                 .OfType<Noted>()
                 .Where(n => n.IsInvestigatedPendingPenalty())

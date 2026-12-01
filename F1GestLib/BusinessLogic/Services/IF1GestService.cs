@@ -21,6 +21,9 @@ namespace F1Gest.Services
 
         // A partir de aquí los necesarios para los CU solicitados
         
+        // Consultas generales
+        IList<Race> GetAllRaces();
+
         //CU1
         void AddDriver(Driver driver);
 
@@ -37,17 +40,16 @@ namespace F1Gest.Services
         void UnregisterDriverFromRace(Race race, Driver driver);
 
         //CU4
-        List<Participation> GetParticipationsOfRace(Race race);
-        void AddEvent(Race race, List<Participation> participants, DateTime timeStamp,
+        IList<Participation> GetParticipationsOfRace(Race race);
+        void AddEvent(Race race, IList<Participation> participants, DateTime timeStamp,
                       string description, int lap, IncidentType type);
 
         //CU5
-        List<Noted> GetNotedPendingReview(Race race);
+        IList<Noted> GetNotedPendingReview(Race race);
         void ReviewNoted(Noted noted, bool mustInvestigate);
 
         //CU6
-        IEnumerable<Race> GetAllRaces();
-        IEnumerable<Noted> GetInvestigatedEventsPendingPenalty(Race race);
+        IList<Noted> GetInvestigatedEventsPendingPenalty(Race race);
         void CloseInvestigationWithoutPenalty(Noted noted);
 
         //CU7

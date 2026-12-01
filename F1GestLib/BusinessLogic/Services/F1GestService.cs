@@ -142,6 +142,12 @@ namespace F1Gest.Services
         // Resto de métodos necesarios para el servicio
         //
 
+        // Consultas generales
+        public IList<Race> GetAllRaces()
+        {
+            return new List<Race>(dal.GetAll<Race>());
+        }
+
         //CU1
         public void AddDriver(Driver driver)
         {
@@ -155,11 +161,6 @@ namespace F1Gest.Services
         }
 
         //CU2
-        private bool HasActiveContractToday(Driver driver)
-        {
-            return driver.Contracts.Any(c => c.Start.Date <= DateTime.Today && DateTime.Today <= c.EndContract.Date);
-        }
-
         public IList<Team> GetAllTeams()
         {
             return new List<Team>(dal.GetAll<Team>());
@@ -170,7 +171,7 @@ namespace F1Gest.Services
             List<Driver> result = new List<Driver>();
             foreach (Driver d in new List<Driver>(dal.GetAll<Driver>()))
             {
-                if (!HasActiveContractToday(d))
+                if (!d.HasActiveContract(DateTime.Today))
                     result.Add(d);
             }
             return result;
@@ -181,7 +182,7 @@ namespace F1Gest.Services
             if (start.Date > DateTime.Today || endContract.Date < DateTime.Today)
                 throw new ServiceException("Contract dates must include today");
 
-            if (HasActiveContractToday(driver))
+            if (driver.HasActiveContract(DateTime.Today))
                 throw new ServiceException("Driver already has a team today");
 
             Contract contract = new Contract(endContract, role, start, driver, team);
@@ -243,19 +244,19 @@ namespace F1Gest.Services
         }
 
         //CU4
-        public List<Participation> GetParticipationsOfRace(Race race)
+        public IList<Participation> GetParticipationsOfRace(Race race)
         {
             return race.Participations.ToList();
         }
 
-        public void AddEvent(Race race, List<Participation> participants, DateTime timeStamp,
+        public void AddEvent(Race race, IList<Participation> participants, DateTime timeStamp,
                              string description, int lap, IncidentType type)
         {
             if (string.IsNullOrWhiteSpace(description))
                 throw new ServiceException("The description cannot be empty.");
             if (!race.IsValidLap(lap))
                 throw new ServiceException("The lap is not valid for this race.");
-            if (participants.Count == 0)
+            if (participants == null || participants.Count == 0)
                 throw new ServiceException("At least one driver must be involved.");
 
             Event ev;
@@ -271,17 +272,18 @@ namespace F1Gest.Services
                 ev.AddParticipant(p);
             }
 
-            dal.Insert<Event>(ev);
+            if (ev is Noted noted)
+                dal.Insert<Noted>(noted);
+            else
+                dal.Insert<Event>(ev);
+
             dal.Commit();
         }
 
         //CU5
-        public List<Noted> GetNotedPendingReview(Race race)
+        public IList<Noted> GetNotedPendingReview(Race race)
         {
-            return dal.GetAll<Noted>()
-                      .Where(n => n.Race == race && n.IsPendingReview())
-                      .OrderBy(n => n.TimeStamp)
-                      .ToList();
+            return race.GetNotedEventsPendingReview();
         }
 
         public void ReviewNoted(Noted noted, bool mustInvestigate)
@@ -294,12 +296,7 @@ namespace F1Gest.Services
         }
 
         //CU6
-        public IEnumerable<Race> GetAllRaces()
-        {
-            return new List<Race>(dal.GetAll<Race>());
-        }
-
-        public IEnumerable<Noted> GetInvestigatedEventsPendingPenalty(Race race)
+        public IList<Noted> GetInvestigatedEventsPendingPenalty(Race race)
         {
             if (race == null)
                 throw new ServiceException("Race cannot be null.");
