@@ -64,7 +64,7 @@ namespace F1GestGUI
             if (comboCarrera.SelectedItem == null) return;
 
             Race carrera = (Race)comboCarrera.SelectedItem;
-            eventos = service.GetNotedPendingReview(carrera);
+            eventos = new List<Noted>(service.GetNotedPendingReview(carrera));
 
             foreach (Noted n in eventos)
             {
