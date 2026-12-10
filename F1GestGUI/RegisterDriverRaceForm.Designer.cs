@@ -70,7 +70,7 @@ namespace F1GestGUI
             // registeredLabel
             // 
             this.registeredLabel.AutoSize = true;
-            this.registeredLabel.Location = new System.Drawing.Point(382, 68);
+            this.registeredLabel.Location = new System.Drawing.Point(398, 68);
             this.registeredLabel.Name = "registeredLabel";
             this.registeredLabel.Size = new System.Drawing.Size(83, 13);
             this.registeredLabel.TabIndex = 3;
@@ -87,7 +87,7 @@ namespace F1GestGUI
             // registeredListBox
             // 
             this.registeredListBox.FormattingEnabled = true;
-            this.registeredListBox.Location = new System.Drawing.Point(382, 88);
+            this.registeredListBox.Location = new System.Drawing.Point(398, 88);
             this.registeredListBox.Name = "registeredListBox";
             this.registeredListBox.Size = new System.Drawing.Size(230, 238);
             this.registeredListBox.TabIndex = 5;
@@ -96,7 +96,7 @@ namespace F1GestGUI
             // 
             this.registerButton.Location = new System.Drawing.Point(274, 155);
             this.registerButton.Name = "registerButton";
-            this.registerButton.Size = new System.Drawing.Size(92, 28);
+            this.registerButton.Size = new System.Drawing.Size(108, 28);
             this.registerButton.TabIndex = 6;
             this.registerButton.Text = "Inscribir >>";
             this.registerButton.UseVisualStyleBackColor = true;
@@ -106,15 +106,15 @@ namespace F1GestGUI
             // 
             this.unregisterButton.Location = new System.Drawing.Point(274, 200);
             this.unregisterButton.Name = "unregisterButton";
-            this.unregisterButton.Size = new System.Drawing.Size(92, 28);
+            this.unregisterButton.Size = new System.Drawing.Size(108, 28);
             this.unregisterButton.TabIndex = 7;
-            this.unregisterButton.Text = "<< Quitar";
+            this.unregisterButton.Text = "<< Desinscribir";
             this.unregisterButton.UseVisualStyleBackColor = true;
             this.unregisterButton.Click += new System.EventHandler(this.unregisterButton_Click);
             // 
             // closeButton
             // 
-            this.closeButton.Location = new System.Drawing.Point(526, 344);
+            this.closeButton.Location = new System.Drawing.Point(542, 344);
             this.closeButton.Name = "closeButton";
             this.closeButton.Size = new System.Drawing.Size(86, 26);
             this.closeButton.TabIndex = 8;
@@ -126,7 +126,8 @@ namespace F1GestGUI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(640, 390);
+            this.CancelButton = this.closeButton;
+            this.ClientSize = new System.Drawing.Size(656, 390);
             this.Controls.Add(this.closeButton);
             this.Controls.Add(this.unregisterButton);
             this.Controls.Add(this.registerButton);

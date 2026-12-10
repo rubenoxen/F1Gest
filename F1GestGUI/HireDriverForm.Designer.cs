@@ -163,8 +163,10 @@ namespace F1GestGUI
             // 
             // HireDriverForm
             // 
+            this.AcceptButton = this.hireButton;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.CancelButton = this.closeButton;
             this.ClientSize = new System.Drawing.Size(514, 294);
             this.Controls.Add(this.closeButton);
             this.Controls.Add(this.hireButton);

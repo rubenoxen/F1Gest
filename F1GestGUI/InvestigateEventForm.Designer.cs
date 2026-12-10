@@ -70,7 +70,6 @@ namespace F1GestGUI
             // 
             // label3
             // 
-            this.label3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.label3.AutoSize = true;
             this.label3.Location = new System.Drawing.Point(590, 58);
             this.label3.Name = "label3";
@@ -82,9 +81,8 @@ namespace F1GestGUI
             // 
             this.dgvEvents.AllowUserToAddRows = false;
             this.dgvEvents.AllowUserToDeleteRows = false;
-            this.dgvEvents.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvEvents.AllowUserToResizeRows = false;
+            this.dgvEvents.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
             this.dgvEvents.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvEvents.Location = new System.Drawing.Point(24, 78);
             this.dgvEvents.MultiSelect = false;
@@ -92,24 +90,21 @@ namespace F1GestGUI
             this.dgvEvents.ReadOnly = true;
             this.dgvEvents.RowHeadersVisible = false;
             this.dgvEvents.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvEvents.Size = new System.Drawing.Size(550, 286);
+            this.dgvEvents.Size = new System.Drawing.Size(550, 292);
             this.dgvEvents.TabIndex = 4;
             this.dgvEvents.SelectionChanged += new System.EventHandler(this.dgvEvents_SelectionChanged);
             // 
             // listParticipants
             // 
-            this.listParticipants.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.listParticipants.FormattingEnabled = true;
             this.listParticipants.Location = new System.Drawing.Point(590, 78);
             this.listParticipants.Name = "listParticipants";
-            this.listParticipants.Size = new System.Drawing.Size(226, 286);
+            this.listParticipants.Size = new System.Drawing.Size(240, 290);
             this.listParticipants.TabIndex = 5;
             // 
             // btnPenalize
             // 
-            this.btnPenalize.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnPenalize.Location = new System.Drawing.Point(506, 378);
+            this.btnPenalize.Location = new System.Drawing.Point(520, 384);
             this.btnPenalize.Name = "btnPenalize";
             this.btnPenalize.Size = new System.Drawing.Size(100, 26);
             this.btnPenalize.TabIndex = 6;
@@ -119,8 +114,7 @@ namespace F1GestGUI
             // 
             // btnNoPenalize
             // 
-            this.btnNoPenalize.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnNoPenalize.Location = new System.Drawing.Point(615, 378);
+            this.btnNoPenalize.Location = new System.Drawing.Point(629, 384);
             this.btnNoPenalize.Name = "btnNoPenalize";
             this.btnNoPenalize.Size = new System.Drawing.Size(105, 26);
             this.btnNoPenalize.TabIndex = 7;
@@ -130,8 +124,7 @@ namespace F1GestGUI
             // 
             // btnClose
             // 
-            this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnClose.Location = new System.Drawing.Point(730, 378);
+            this.btnClose.Location = new System.Drawing.Point(744, 384);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(86, 26);
             this.btnClose.TabIndex = 8;
@@ -143,7 +136,8 @@ namespace F1GestGUI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(840, 424);
+            this.CancelButton = this.btnClose;
+            this.ClientSize = new System.Drawing.Size(854, 430);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.btnNoPenalize);
             this.Controls.Add(this.btnPenalize);
@@ -153,7 +147,9 @@ namespace F1GestGUI
             this.Controls.Add(this.label2);
             this.Controls.Add(this.cmbRaces);
             this.Controls.Add(this.lblCarrera);
-            this.MinimumSize = new System.Drawing.Size(856, 463);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "InvestigateEventForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Investigar evento";

@@ -47,14 +47,14 @@ namespace F1GestGUI
 
         private void comboCarrera_Format(object sender, ListControlConvertEventArgs e)
         {
-            Race carrera = (Race)e.ListItem;
-            e.Value = carrera.Circuit.Name + " (" + carrera.Date.ToString("dd/MM/yyyy") + ")";
+            if (e.ListItem is Race carrera)
+                e.Value = carrera.Circuit.Name + " (" + carrera.Date.ToString("dd/MM/yyyy") + ")";
         }
 
         private void listaPilotos_Format(object sender, ListControlConvertEventArgs e)
         {
-            Participation p = (Participation)e.ListItem;
-            e.Value = p.Contract.Driver.Code + " - " + p.Contract.Driver.Name;
+            if (e.ListItem is Participation p)
+                e.Value = p.Contract.Driver.Code + " - " + p.Contract.Driver.Name;
         }
 
         private void botonAñadir_Click(object sender, EventArgs e)
@@ -81,6 +81,7 @@ namespace F1GestGUI
 
                 textoDescripcion.Clear();
                 numeroVuelta.Value = 0;
+                fechaEvento.Value = DateTime.Now;
                 for (int i = 0; i < listaPilotos.Items.Count; i++)
                 {
                     listaPilotos.SetItemChecked(i, false);

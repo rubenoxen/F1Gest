@@ -71,9 +71,8 @@ namespace F1GestGUI
             // 
             this.tablaEventos.AllowUserToAddRows = false;
             this.tablaEventos.AllowUserToDeleteRows = false;
-            this.tablaEventos.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.tablaEventos.AllowUserToResizeRows = false;
+            this.tablaEventos.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
             this.tablaEventos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.tablaEventos.Location = new System.Drawing.Point(24, 78);
             this.tablaEventos.MultiSelect = false;
@@ -81,13 +80,12 @@ namespace F1GestGUI
             this.tablaEventos.ReadOnly = true;
             this.tablaEventos.RowHeadersVisible = false;
             this.tablaEventos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.tablaEventos.Size = new System.Drawing.Size(752, 286);
+            this.tablaEventos.Size = new System.Drawing.Size(772, 292);
             this.tablaEventos.TabIndex = 3;
             // 
             // botonInvestigar
             // 
-            this.botonInvestigar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.botonInvestigar.Location = new System.Drawing.Point(466, 378);
+            this.botonInvestigar.Location = new System.Drawing.Point(486, 384);
             this.botonInvestigar.Name = "botonInvestigar";
             this.botonInvestigar.Size = new System.Drawing.Size(100, 26);
             this.botonInvestigar.TabIndex = 4;
@@ -97,8 +95,7 @@ namespace F1GestGUI
             // 
             // botonNoInvestigar
             // 
-            this.botonNoInvestigar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.botonNoInvestigar.Location = new System.Drawing.Point(575, 378);
+            this.botonNoInvestigar.Location = new System.Drawing.Point(595, 384);
             this.botonNoInvestigar.Name = "botonNoInvestigar";
             this.botonNoInvestigar.Size = new System.Drawing.Size(105, 26);
             this.botonNoInvestigar.TabIndex = 5;
@@ -108,8 +105,7 @@ namespace F1GestGUI
             // 
             // botonCerrar
             // 
-            this.botonCerrar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.botonCerrar.Location = new System.Drawing.Point(690, 378);
+            this.botonCerrar.Location = new System.Drawing.Point(710, 384);
             this.botonCerrar.Name = "botonCerrar";
             this.botonCerrar.Size = new System.Drawing.Size(86, 26);
             this.botonCerrar.TabIndex = 6;
@@ -121,7 +117,8 @@ namespace F1GestGUI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 424);
+            this.CancelButton = this.botonCerrar;
+            this.ClientSize = new System.Drawing.Size(820, 430);
             this.Controls.Add(this.botonCerrar);
             this.Controls.Add(this.botonNoInvestigar);
             this.Controls.Add(this.botonInvestigar);
@@ -129,7 +126,9 @@ namespace F1GestGUI
             this.Controls.Add(this.label2);
             this.Controls.Add(this.comboCarrera);
             this.Controls.Add(this.label1);
-            this.MinimumSize = new System.Drawing.Size(816, 463);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "ReviewEventForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Revisar evento";

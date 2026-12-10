@@ -68,10 +68,9 @@ namespace F1GestGUI
             // 
             this.penaltiesDataGridView.AllowUserToAddRows = false;
             this.penaltiesDataGridView.AllowUserToDeleteRows = false;
-            this.penaltiesDataGridView.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
+            this.penaltiesDataGridView.AllowUserToResizeRows = false;
             this.penaltiesDataGridView.AutoGenerateColumns = false;
+            this.penaltiesDataGridView.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
             this.penaltiesDataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.penaltiesDataGridView.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.lapColumn,
@@ -82,13 +81,14 @@ namespace F1GestGUI
             this.typeColumn,
             this.servedColumn});
             this.penaltiesDataGridView.DataSource = this.penaltiesBindingSource;
+            this.penaltiesDataGridView.DefaultCellStyle.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
             this.penaltiesDataGridView.Location = new System.Drawing.Point(24, 60);
             this.penaltiesDataGridView.MultiSelect = false;
             this.penaltiesDataGridView.Name = "penaltiesDataGridView";
             this.penaltiesDataGridView.ReadOnly = true;
             this.penaltiesDataGridView.RowHeadersVisible = false;
             this.penaltiesDataGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.penaltiesDataGridView.Size = new System.Drawing.Size(752, 330);
+            this.penaltiesDataGridView.Size = new System.Drawing.Size(792, 330);
             this.penaltiesDataGridView.TabIndex = 2;
             // 
             // lapColumn
@@ -149,8 +149,7 @@ namespace F1GestGUI
             // 
             // closeButton
             // 
-            this.closeButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.closeButton.Location = new System.Drawing.Point(690, 404);
+            this.closeButton.Location = new System.Drawing.Point(730, 404);
             this.closeButton.Name = "closeButton";
             this.closeButton.Size = new System.Drawing.Size(86, 26);
             this.closeButton.TabIndex = 3;
@@ -162,12 +161,15 @@ namespace F1GestGUI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.CancelButton = this.closeButton;
+            this.ClientSize = new System.Drawing.Size(840, 450);
             this.Controls.Add(this.closeButton);
             this.Controls.Add(this.penaltiesDataGridView);
             this.Controls.Add(this.racesComboBox);
             this.Controls.Add(this.raceLabel);
-            this.MinimumSize = new System.Drawing.Size(816, 489);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "ListPenalizedDriversForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Listado de pilotos sancionados";

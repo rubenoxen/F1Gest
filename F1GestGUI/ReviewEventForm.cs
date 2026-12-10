@@ -29,6 +29,7 @@ namespace F1GestGUI
         private void ReviewEventForm_Load(object sender, EventArgs e)
         {
             tablaEventos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
+            tablaEventos.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
             tablaEventos.Columns.Add("Vuelta", "Vuelta");
             tablaEventos.Columns.Add("FechaHora", "Fecha y hora");
             tablaEventos.Columns.Add("Tipo", "Tipo");
@@ -38,7 +39,7 @@ namespace F1GestGUI
             tablaEventos.Columns["Vuelta"].Width = 55;
             tablaEventos.Columns["FechaHora"].Width = 130;
             tablaEventos.Columns["Tipo"].Width = 105;
-            tablaEventos.Columns["Pilotos"].Width = 120;
+            tablaEventos.Columns["Pilotos"].Width = 140;
             tablaEventos.Columns["Descripcion"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
 
             comboCarrera.DataSource = service.GetAllRaces();
@@ -51,8 +52,8 @@ namespace F1GestGUI
 
         private void comboCarrera_Format(object sender, ListControlConvertEventArgs e)
         {
-            Race carrera = (Race)e.ListItem;
-            e.Value = carrera.Circuit.Name + " (" + carrera.Date.ToString("dd/MM/yyyy") + ")";
+            if (e.ListItem is Race carrera)
+                e.Value = carrera.Circuit.Name + " (" + carrera.Date.ToString("dd/MM/yyyy") + ")";
         }
 
         private void botonInvestigar_Click(object sender, EventArgs e)
@@ -80,13 +81,9 @@ namespace F1GestGUI
 
             foreach (Noted n in eventos)
             {
-                string pilotos = "";
-                foreach (Participation p in n.InvolvedParticipants)
-                {
-                    pilotos += p.Contract.Driver.Code + " ";
-                }
+                string pilotos = string.Join(", ", n.InvolvedParticipants.Select(p => p.Contract.Driver.Code));
                 tablaEventos.Rows.Add(n.Lap, n.TimeStamp.ToString("dd/MM/yyyy HH:mm:ss"),
-                                      n.IncidentType, pilotos.Trim(), n.Description);
+                                      n.IncidentType, pilotos, n.Description);
             }
         }
 
@@ -103,7 +100,10 @@ namespace F1GestGUI
             try
             {
                 service.ReviewNoted(evento, investigar);
-                MessageBox.Show(this, "Evento revisado.", "Revisar evento", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                string mensaje = investigar
+                    ? "Evento marcado para investigar."
+                    : "Evento revisado sin investigación.";
+                MessageBox.Show(this, mensaje, "Revisar evento", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 CargarEventos();
             }
             catch (ServiceException ex)

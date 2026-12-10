@@ -73,9 +73,11 @@ namespace F1GestGUI
 
         private void btnApply_Click(object sender, EventArgs e)
         {
-            if (!(cmbParticipant.SelectedItem is Participation selectedParticipation))
+            if (!(cmbParticipant.SelectedItem is Participation selectedParticipation)
+                || cmbPenaltyType.SelectedItem == null
+                || cmbApplication.SelectedItem == null)
             {
-                MessageBox.Show(this, "Seleccione un piloto implicado.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, "Seleccione un piloto implicado, el tipo de sanción y la aplicación.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
