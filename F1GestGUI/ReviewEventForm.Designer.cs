@@ -35,6 +35,11 @@ namespace F1GestGUI
             this.botonNoInvestigar = new System.Windows.Forms.Button();
             this.botonCerrar = new System.Windows.Forms.Button();
             this.label2 = new System.Windows.Forms.Label();
+            this.Vuelta = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.FechaHora = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Descripcion = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Tipo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Pilotos = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)(this.tablaEventos)).BeginInit();
             this.SuspendLayout();
             // 
@@ -62,14 +67,23 @@ namespace F1GestGUI
             // 
             this.tablaEventos.AllowUserToAddRows = false;
             this.tablaEventos.AllowUserToDeleteRows = false;
+            this.tablaEventos.AllowUserToResizeColumns = false;
             this.tablaEventos.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.tablaEventos.BackgroundColor = System.Drawing.SystemColors.Window;
             this.tablaEventos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.tablaEventos.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.Vuelta,
+            this.FechaHora,
+            this.Descripcion,
+            this.Tipo,
+            this.Pilotos});
             this.tablaEventos.Location = new System.Drawing.Point(92, 210);
             this.tablaEventos.MultiSelect = false;
             this.tablaEventos.Name = "tablaEventos";
             this.tablaEventos.ReadOnly = true;
+            this.tablaEventos.RowHeadersVisible = false;
             this.tablaEventos.RowHeadersWidth = 82;
-            this.tablaEventos.RowTemplate.Height = 33;
+            this.tablaEventos.RowTemplate.Height = 25;
             this.tablaEventos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.tablaEventos.Size = new System.Drawing.Size(880, 462);
             this.tablaEventos.TabIndex = 2;
@@ -113,6 +127,50 @@ namespace F1GestGUI
             this.label2.TabIndex = 6;
             this.label2.Text = "Eventos pendientes de revisión:";
             // 
+            // Vuelta
+            // 
+            this.Vuelta.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
+            this.Vuelta.FillWeight = 40F;
+            this.Vuelta.HeaderText = "Vuelta";
+            this.Vuelta.MinimumWidth = 10;
+            this.Vuelta.Name = "Vuelta";
+            this.Vuelta.ReadOnly = true;
+            this.Vuelta.Width = 118;
+            // 
+            // FechaHora
+            // 
+            this.FechaHora.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
+            this.FechaHora.FillWeight = 90F;
+            this.FechaHora.HeaderText = "Fecha y hora";
+            this.FechaHora.MinimumWidth = 10;
+            this.FechaHora.Name = "FechaHora";
+            this.FechaHora.ReadOnly = true;
+            this.FechaHora.Width = 183;
+            // 
+            // Descripcion
+            // 
+            this.Descripcion.FillWeight = 160F;
+            this.Descripcion.HeaderText = "Descripción";
+            this.Descripcion.MinimumWidth = 10;
+            this.Descripcion.Name = "Descripcion";
+            this.Descripcion.ReadOnly = true;
+            // 
+            // Tipo
+            // 
+            this.Tipo.FillWeight = 70F;
+            this.Tipo.HeaderText = "Tipo";
+            this.Tipo.MinimumWidth = 10;
+            this.Tipo.Name = "Tipo";
+            this.Tipo.ReadOnly = true;
+            // 
+            // Pilotos
+            // 
+            this.Pilotos.FillWeight = 70F;
+            this.Pilotos.HeaderText = "Pilotos";
+            this.Pilotos.MinimumWidth = 10;
+            this.Pilotos.Name = "Pilotos";
+            this.Pilotos.ReadOnly = true;
+            // 
             // ReviewEventForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
@@ -144,5 +202,10 @@ namespace F1GestGUI
         private System.Windows.Forms.Button botonNoInvestigar;
         private System.Windows.Forms.Button botonCerrar;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Vuelta;
+        private System.Windows.Forms.DataGridViewTextBoxColumn FechaHora;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Descripcion;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Tipo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Pilotos;
     }
 }

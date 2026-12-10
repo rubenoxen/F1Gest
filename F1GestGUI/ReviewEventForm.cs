@@ -28,11 +28,7 @@ namespace F1GestGUI
 
         private void ReviewEventForm_Load(object sender, EventArgs e)
         {
-            tablaEventos.Columns.Add("Vuelta", "Vuelta");
-            tablaEventos.Columns.Add("FechaHora", "Fecha y hora");
-            tablaEventos.Columns.Add("Descripcion", "Descripción");
-            tablaEventos.Columns.Add("Tipo", "Tipo");
-            tablaEventos.Columns.Add("Pilotos", "Pilotos");
+            
 
             comboCarrera.DataSource = service.GetAllRaces();
         }
@@ -96,7 +92,12 @@ namespace F1GestGUI
             try
             {
                 service.ReviewNoted(evento, investigar);
-                MessageBox.Show(this, "Evento revisado.", "Revisar evento", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                if (investigar)
+                    MessageBox.Show(this, "Evento marcado para investigar.", "Revisar evento", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                else
+                    MessageBox.Show(this, "Evento revisado sin investigación.", "Revisar evento", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
                 CargarEventos();
             }
             catch (ServiceException ex)

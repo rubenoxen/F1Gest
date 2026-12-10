@@ -42,9 +42,10 @@ namespace F1GestGUI
             // raceLabel
             // 
             this.raceLabel.AutoSize = true;
-            this.raceLabel.Location = new System.Drawing.Point(28, 28);
+            this.raceLabel.Location = new System.Drawing.Point(56, 54);
+            this.raceLabel.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.raceLabel.Name = "raceLabel";
-            this.raceLabel.Size = new System.Drawing.Size(44, 13);
+            this.raceLabel.Size = new System.Drawing.Size(90, 25);
             this.raceLabel.TabIndex = 0;
             this.raceLabel.Text = "Carrera:";
             // 
@@ -52,51 +53,59 @@ namespace F1GestGUI
             // 
             this.racesComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.racesComboBox.FormattingEnabled = true;
-            this.racesComboBox.Location = new System.Drawing.Point(86, 25);
+            this.racesComboBox.Location = new System.Drawing.Point(172, 48);
+            this.racesComboBox.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.racesComboBox.Name = "racesComboBox";
-            this.racesComboBox.Size = new System.Drawing.Size(296, 21);
+            this.racesComboBox.Size = new System.Drawing.Size(588, 33);
             this.racesComboBox.TabIndex = 1;
             this.racesComboBox.SelectedIndexChanged += new System.EventHandler(this.racesComboBox_SelectedIndexChanged);
             // 
             // availableLabel
             // 
             this.availableLabel.AutoSize = true;
-            this.availableLabel.Location = new System.Drawing.Point(28, 68);
+            this.availableLabel.Location = new System.Drawing.Point(56, 131);
+            this.availableLabel.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.availableLabel.Name = "availableLabel";
-            this.availableLabel.Size = new System.Drawing.Size(99, 13);
+            this.availableLabel.Size = new System.Drawing.Size(198, 25);
             this.availableLabel.TabIndex = 2;
             this.availableLabel.Text = "Pilotos disponibles:";
             // 
             // registeredLabel
             // 
             this.registeredLabel.AutoSize = true;
-            this.registeredLabel.Location = new System.Drawing.Point(382, 68);
+            this.registeredLabel.Location = new System.Drawing.Point(764, 131);
+            this.registeredLabel.Margin = new System.Windows.Forms.Padding(6, 0, 6, 0);
             this.registeredLabel.Name = "registeredLabel";
-            this.registeredLabel.Size = new System.Drawing.Size(83, 13);
+            this.registeredLabel.Size = new System.Drawing.Size(169, 25);
             this.registeredLabel.TabIndex = 3;
             this.registeredLabel.Text = "Pilotos inscritos:";
             // 
             // availableListBox
             // 
             this.availableListBox.FormattingEnabled = true;
-            this.availableListBox.Location = new System.Drawing.Point(28, 88);
+            this.availableListBox.ItemHeight = 25;
+            this.availableListBox.Location = new System.Drawing.Point(56, 169);
+            this.availableListBox.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.availableListBox.Name = "availableListBox";
-            this.availableListBox.Size = new System.Drawing.Size(230, 238);
+            this.availableListBox.Size = new System.Drawing.Size(456, 454);
             this.availableListBox.TabIndex = 4;
             // 
             // registeredListBox
             // 
             this.registeredListBox.FormattingEnabled = true;
-            this.registeredListBox.Location = new System.Drawing.Point(382, 88);
+            this.registeredListBox.ItemHeight = 25;
+            this.registeredListBox.Location = new System.Drawing.Point(764, 169);
+            this.registeredListBox.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.registeredListBox.Name = "registeredListBox";
-            this.registeredListBox.Size = new System.Drawing.Size(230, 238);
+            this.registeredListBox.Size = new System.Drawing.Size(456, 454);
             this.registeredListBox.TabIndex = 5;
             // 
             // registerButton
             // 
-            this.registerButton.Location = new System.Drawing.Point(274, 155);
+            this.registerButton.Location = new System.Drawing.Point(548, 298);
+            this.registerButton.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.registerButton.Name = "registerButton";
-            this.registerButton.Size = new System.Drawing.Size(92, 28);
+            this.registerButton.Size = new System.Drawing.Size(184, 54);
             this.registerButton.TabIndex = 6;
             this.registerButton.Text = "Inscribir >>";
             this.registerButton.UseVisualStyleBackColor = true;
@@ -104,19 +113,21 @@ namespace F1GestGUI
             // 
             // unregisterButton
             // 
-            this.unregisterButton.Location = new System.Drawing.Point(274, 200);
+            this.unregisterButton.Location = new System.Drawing.Point(548, 385);
+            this.unregisterButton.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.unregisterButton.Name = "unregisterButton";
-            this.unregisterButton.Size = new System.Drawing.Size(92, 28);
+            this.unregisterButton.Size = new System.Drawing.Size(184, 54);
             this.unregisterButton.TabIndex = 7;
-            this.unregisterButton.Text = "<< Quitar";
+            this.unregisterButton.Text = "<< Desinscribir";
             this.unregisterButton.UseVisualStyleBackColor = true;
             this.unregisterButton.Click += new System.EventHandler(this.unregisterButton_Click);
             // 
             // closeButton
             // 
-            this.closeButton.Location = new System.Drawing.Point(526, 344);
+            this.closeButton.Location = new System.Drawing.Point(1052, 662);
+            this.closeButton.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
             this.closeButton.Name = "closeButton";
-            this.closeButton.Size = new System.Drawing.Size(86, 26);
+            this.closeButton.Size = new System.Drawing.Size(172, 50);
             this.closeButton.TabIndex = 8;
             this.closeButton.Text = "Cerrar";
             this.closeButton.UseVisualStyleBackColor = true;
@@ -124,9 +135,9 @@ namespace F1GestGUI
             // 
             // RegisterDriverRaceForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(640, 390);
+            this.ClientSize = new System.Drawing.Size(1280, 750);
             this.Controls.Add(this.closeButton);
             this.Controls.Add(this.unregisterButton);
             this.Controls.Add(this.registerButton);
@@ -136,6 +147,7 @@ namespace F1GestGUI
             this.Controls.Add(this.availableLabel);
             this.Controls.Add(this.racesComboBox);
             this.Controls.Add(this.raceLabel);
+            this.Margin = new System.Windows.Forms.Padding(12, 12, 12, 12);
             this.Name = "RegisterDriverRaceForm";
             this.Text = "Inscribir piloto en carrera";
             this.ResumeLayout(false);

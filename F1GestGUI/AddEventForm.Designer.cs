@@ -48,7 +48,7 @@ namespace F1GestGUI
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(38, 158);
+            this.label2.Location = new System.Drawing.Point(38, 172);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(211, 25);
             this.label2.TabIndex = 2;
@@ -59,16 +59,16 @@ namespace F1GestGUI
             this.listaPilotos.AccessibleName = "";
             this.listaPilotos.CheckOnClick = true;
             this.listaPilotos.FormattingEnabled = true;
-            this.listaPilotos.Location = new System.Drawing.Point(291, 126);
+            this.listaPilotos.Location = new System.Drawing.Point(291, 112);
             this.listaPilotos.Name = "listaPilotos";
-            this.listaPilotos.Size = new System.Drawing.Size(319, 88);
+            this.listaPilotos.Size = new System.Drawing.Size(319, 144);
             this.listaPilotos.TabIndex = 4;
             this.listaPilotos.Format += new System.Windows.Forms.ListControlConvertEventHandler(this.listaPilotos_Format);
             // 
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(38, 280);
+            this.label3.Location = new System.Drawing.Point(41, 328);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(94, 25);
             this.label3.TabIndex = 5;
@@ -79,7 +79,7 @@ namespace F1GestGUI
             this.fechaEvento.AccessibleName = "";
             this.fechaEvento.CustomFormat = "dd/MM/yyyy HH:mm:ss";
             this.fechaEvento.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.fechaEvento.Location = new System.Drawing.Point(291, 277);
+            this.fechaEvento.Location = new System.Drawing.Point(294, 325);
             this.fechaEvento.Name = "fechaEvento";
             this.fechaEvento.Size = new System.Drawing.Size(319, 31);
             this.fechaEvento.TabIndex = 6;
@@ -87,7 +87,7 @@ namespace F1GestGUI
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(38, 400);
+            this.label4.Location = new System.Drawing.Point(41, 448);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(131, 25);
             this.label4.TabIndex = 7;
@@ -96,7 +96,7 @@ namespace F1GestGUI
             // textoDescripcion
             // 
             this.textoDescripcion.AccessibleName = "";
-            this.textoDescripcion.Location = new System.Drawing.Point(291, 369);
+            this.textoDescripcion.Location = new System.Drawing.Point(294, 417);
             this.textoDescripcion.Multiline = true;
             this.textoDescripcion.Name = "textoDescripcion";
             this.textoDescripcion.Size = new System.Drawing.Size(319, 87);
@@ -105,7 +105,7 @@ namespace F1GestGUI
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(38, 520);
+            this.label5.Location = new System.Drawing.Point(41, 568);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(79, 25);
             this.label5.TabIndex = 9;
@@ -114,7 +114,7 @@ namespace F1GestGUI
             // numeroVuelta
             // 
             this.numeroVuelta.AccessibleName = "";
-            this.numeroVuelta.Location = new System.Drawing.Point(291, 517);
+            this.numeroVuelta.Location = new System.Drawing.Point(294, 565);
             this.numeroVuelta.Name = "numeroVuelta";
             this.numeroVuelta.Size = new System.Drawing.Size(120, 31);
             this.numeroVuelta.TabIndex = 10;
@@ -124,7 +124,7 @@ namespace F1GestGUI
             this.comboTipo.AccessibleName = "";
             this.comboTipo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboTipo.FormattingEnabled = true;
-            this.comboTipo.Location = new System.Drawing.Point(291, 636);
+            this.comboTipo.Location = new System.Drawing.Point(294, 684);
             this.comboTipo.Name = "comboTipo";
             this.comboTipo.Size = new System.Drawing.Size(316, 33);
             this.comboTipo.TabIndex = 12;
@@ -132,7 +132,7 @@ namespace F1GestGUI
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(38, 640);
+            this.label6.Location = new System.Drawing.Point(41, 688);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(161, 25);
             this.label6.TabIndex = 11;

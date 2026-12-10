@@ -139,6 +139,9 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="RegisterDriverRaceForm.resx">
+      <DependentUpon>RegisterDriverRaceForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ReviewEventForm.resx">
       <DependentUpon>ReviewEventForm.cs</DependentUpon>
     </EmbeddedResource>
