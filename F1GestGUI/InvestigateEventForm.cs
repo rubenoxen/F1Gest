@@ -68,12 +68,29 @@ namespace F1GestGUI
                 {
                     dgvEvents.DataSource = service.GetInvestigatedEventsPendingPenalty(selectedRace).ToList();
 
-                    string[] hiddenCols = { "Id", "Race", "Penalty", "InvolvedParticipants" };
+                    string[] hiddenCols = { "Id", "Race", "Penalty", "InvolvedParticipants", "Investigated" };
                     foreach (string col in hiddenCols)
                     {
                         if (dgvEvents.Columns[col] != null)
                             dgvEvents.Columns[col].Visible = false;
                     }
+
+                    if (dgvEvents.Columns["Lap"] != null)
+                        dgvEvents.Columns["Lap"].HeaderText = "Vuelta";
+
+                    if (dgvEvents.Columns["TimeStamp"] != null)
+                    {
+                        dgvEvents.Columns["TimeStamp"].HeaderText = "Fecha y hora";
+                        dgvEvents.Columns["TimeStamp"].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm:ss";
+                    }
+
+                    if (dgvEvents.Columns["Description"] != null)
+                        dgvEvents.Columns["Description"].HeaderText = "Descripción";
+
+                    if (dgvEvents.Columns["IncidentType"] != null)
+                        dgvEvents.Columns["IncidentType"].HeaderText = "Tipo";
+                    else if (dgvEvents.Columns["Type"] != null)
+                        dgvEvents.Columns["Type"].HeaderText = "Tipo";
 
                     UpdateParticipantsList();
                 }
@@ -132,12 +149,9 @@ namespace F1GestGUI
             }
         }
 
-        private void dgvEvents_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        private void btnClose_Click(object sender, EventArgs e)
         {
-        }
-
-        private void listParticipants_SelectedIndexChanged(object sender, EventArgs e)
-        {
+            this.Close();
         }
     }
 }

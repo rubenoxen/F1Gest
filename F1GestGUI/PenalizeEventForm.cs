@@ -49,8 +49,8 @@ namespace F1GestGUI
             {
                 Noted details = service.GetInvestigatedEventDetails(noted);
 
-                labelRaceInfo.Text = $"Carrera: {details.Race.Circuit.Name} ({details.Race.Date:dd/MM/yyyy})";
-                labelEventInfo.Text = $"Vuelta {details.Lap} [{details.TimeStamp:HH:mm:ss}] - {details.Description}";
+                lblRaceInfo.Text = $"Carrera: {details.Race.Circuit.Name} ({details.Race.Date:dd/MM/yyyy})";
+                lblEventInfo.Text = $"Vuelta {details.Lap} [{details.TimeStamp:dd/MM/yyyy HH:mm:ss}] - {details.Description}";
 
                 cmbParticipant.DataSource = details.InvolvedParticipants.ToList();
 
@@ -100,18 +100,6 @@ namespace F1GestGUI
         {
             this.DialogResult = DialogResult.Cancel;
             this.Close();
-        }
-
-        private void label2_Click(object sender, EventArgs e)
-        {
-        }
-
-        private void checkServeDuringRace_CheckedChanged(object sender, EventArgs e)
-        {
-        }
-
-        private void cmbPenaltyType_SelectedIndexChanged(object sender, EventArgs e)
-        {
         }
     }
 }
