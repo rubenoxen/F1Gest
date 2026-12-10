@@ -121,6 +121,12 @@
     <Compile Include="ReviewEventForm.Designer.cs">
       <DependentUpon>ReviewEventForm.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="InvestigateEventForm.resx">
+      <DependentUpon>InvestigateEventForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PenalizeEventForm.resx">
+      <DependentUpon>PenalizeEventForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
