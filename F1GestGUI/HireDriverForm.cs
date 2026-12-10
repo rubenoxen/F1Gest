@@ -41,7 +41,7 @@ namespace F1GestGUI
             roleComboBox.Items.Clear();
             foreach (DriverRole r in Enum.GetValues(typeof(DriverRole)))
                 roleComboBox.Items.Add(r);
-            roleComboBox.SelectedIndex = 0;
+            roleComboBox.SelectedIndex = -1;
 
             startDateTimePicker.Value = DateTime.Today;
             endDateTimePicker.Value = DateTime.Today.AddYears(1);
@@ -86,6 +86,10 @@ namespace F1GestGUI
 
                 MessageBox.Show(this, "Piloto contratado correctamente.", "Contratar piloto",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
+                teamComboBox.SelectedIndex = -1;
+                roleComboBox.SelectedIndex = -1;
+                startDateTimePicker.Value = DateTime.Today;
+                endDateTimePicker.Value = DateTime.Today.AddYears(1);
                 LoadDrivers();
             }
             catch (ServiceException ex)

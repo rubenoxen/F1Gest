@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -101,7 +100,7 @@ namespace F1Gest.Services
                 dal.Insert<F1Championship>(championship);
                 dal.Commit();
             }
-            else throw new ServiceException("F1Championship already exists");
+            else throw new ServiceException("Ya existe un campeonato de F1 para ese año.");
         }
 
         private void SaveCircuit(Circuit circuit)
@@ -113,7 +112,7 @@ namespace F1Gest.Services
                 dal.Insert<Circuit>(circuit);
                 dal.Commit();
             }
-            else throw new ServiceException("Circuit with Name " + circuit.Name + " already exists");
+            else throw new ServiceException("Ya existe un circuito con el nombre " + circuit.Name + ".");
         }
 
         private void SaveRace(Race race)
@@ -124,7 +123,7 @@ namespace F1Gest.Services
                 dal.Insert<Race>(race);
                 dal.Commit();
             }
-            else throw new ServiceException("There is already a race on date " + race.Date);
+            else throw new ServiceException("Ya existe una carrera en la fecha " + race.Date.ToString("dd/MM/yyyy") + ".");
         }
 
         private void SaveTeam(Team team)
@@ -135,7 +134,7 @@ namespace F1Gest.Services
                 dal.Insert<Team>(team);
                 dal.Commit();
             }
-            else throw new ServiceException("Team with Name " + team.Name + " already exists");
+            else throw new ServiceException("Ya existe un equipo con el nombre " + team.Name + ".");
         }
 
         //
@@ -157,7 +156,7 @@ namespace F1Gest.Services
                 dal.Insert<Driver>(driver);
                 dal.Commit();
             }
-            else throw new ServiceException("Driver with Code " + driver.Code + " already exists");
+            else throw new ServiceException("Ya existe un piloto con el código " + driver.Code + ".");
         }
 
         //CU2
@@ -180,10 +179,10 @@ namespace F1Gest.Services
         public void HireDriver(Driver driver, Team team, DateTime start, DateTime endContract, DriverRole role)
         {
             if (start.Date > DateTime.Today || endContract.Date < DateTime.Today)
-                throw new ServiceException("Contract dates must include today");
+                throw new ServiceException("Las fechas del contrato deben incluir el día de hoy.");
 
             if (driver.HasActiveContract(DateTime.Today))
-                throw new ServiceException("Driver already has a team today");
+                throw new ServiceException("El piloto ya tiene un equipo asignado hoy.");
 
             Contract contract = new Contract(endContract, role, start, driver, team);
             dal.Insert<Contract>(contract);
@@ -214,17 +213,17 @@ namespace F1Gest.Services
             DateTime now = DateTime.Now;
 
             if (!race.IsUpcoming(now))
-                throw new ServiceException("The race has already taken place.");
+                throw new ServiceException("La carrera ya se ha disputado.");
 
             Contract contract = driver.GetActiveContract(now);
             if (contract == null)
-                throw new ServiceException("The driver has no active contract.");
+                throw new ServiceException("El piloto no tiene ningún contrato en vigor.");
 
             if (race.HasDriver(driver))
-                throw new ServiceException("The driver is already registered in this race.");
+                throw new ServiceException("El piloto ya está inscrito en esta carrera.");
 
             if (!race.TeamHasRoom(contract.Team))
-                throw new ServiceException("The team already has two drivers in this race.");
+                throw new ServiceException("El equipo ya tiene dos pilotos inscritos en esta carrera.");
 
             dal.Insert<Participation>(new Participation(contract, race));
             dal.Commit();
@@ -233,11 +232,11 @@ namespace F1Gest.Services
         public void UnregisterDriverFromRace(Race race, Driver driver)
         {
             if (!race.IsUpcoming(DateTime.Now))
-                throw new ServiceException("The race has already taken place.");
+                throw new ServiceException("La carrera ya se ha disputado.");
 
             Participation p = race.GetParticipationOf(driver);
             if (p == null)
-                throw new ServiceException("The driver is not registered in this race.");
+                throw new ServiceException("El piloto no está inscrito en esta carrera.");
 
             dal.Delete<Participation>(p);
             dal.Commit();
@@ -253,11 +252,11 @@ namespace F1Gest.Services
                              string description, int lap, IncidentType type)
         {
             if (string.IsNullOrWhiteSpace(description))
-                throw new ServiceException("The description cannot be empty.");
+                throw new ServiceException("La descripción no puede estar vacía.");
             if (!race.IsValidLap(lap))
-                throw new ServiceException("The lap is not valid for this race.");
+                throw new ServiceException("La vuelta no es válida para esta carrera.");
             if (participants == null || participants.Count == 0)
-                throw new ServiceException("At least one driver must be involved.");
+                throw new ServiceException("Debe haber al menos un piloto implicado.");
 
             Event ev;
             if (type == IncidentType.None)
@@ -268,7 +267,7 @@ namespace F1Gest.Services
             foreach (Participation p in participants)
             {
                 if (!race.HasParticipation(p))
-                    throw new ServiceException("The driver does not participate in this race.");
+                    throw new ServiceException("El piloto seleccionado no participa en esta carrera.");
                 ev.AddParticipant(p);
             }
 
@@ -289,7 +288,7 @@ namespace F1Gest.Services
         public void ReviewNoted(Noted noted, bool mustInvestigate)
         {
             if (!noted.IsPendingReview())
-                throw new ServiceException("This event has already been reviewed.");
+                throw new ServiceException("Este evento ya ha sido revisado.");
 
             noted.Review(mustInvestigate);
             dal.Commit();
@@ -299,11 +298,11 @@ namespace F1Gest.Services
         public IList<Noted> GetInvestigatedEventsPendingPenalty(Race race)
         {
             if (race == null)
-                throw new ServiceException("Race cannot be null.");
+                throw new ServiceException("La carrera no puede ser nula.");
 
             Race dbRace = dal.GetById<Race>(race.Id);
             if (dbRace == null)
-                throw new ServiceException("Race does not exist.");
+                throw new ServiceException("La carrera seleccionada no existe.");
 
             return dbRace.GetInvestigatedEventsPendingPenalty();
         }
@@ -314,7 +313,7 @@ namespace F1Gest.Services
 
             Participation targetParticipation = dbNoted.InvolvedParticipants?.FirstOrDefault();
             if (targetParticipation == null)
-                throw new ServiceException("The investigated event has no involved participants.");
+                throw new ServiceException("El evento investigado no tiene pilotos implicados.");
 
             Penalty noActionPenalty = new Penalty(
                 PenaltyApplication.None,
@@ -332,17 +331,17 @@ namespace F1Gest.Services
         private Noted GetAndValidateInvestigatedNoted(Noted noted)
         {
             if (noted == null)
-                throw new ServiceException("Noted event cannot be null.");
+                throw new ServiceException("El evento seleccionado no puede ser nulo.");
 
             Noted dbNoted = dal.GetById<Noted>(noted.Id);
             if (dbNoted == null)
-                throw new ServiceException("Noted event does not exist.");
+                throw new ServiceException("El evento seleccionado no existe.");
 
             if (dbNoted.Investigated != UnderInvestigation.Yes)
-                throw new ServiceException("The event must be under investigation.");
+                throw new ServiceException("El evento debe estar bajo investigación.");
 
             if (dbNoted.Penalty != null)
-                throw new ServiceException("The event already has a penalty assigned.");
+                throw new ServiceException("El evento ya tiene una sanción asignada.");
 
             return dbNoted;
         }
@@ -357,20 +356,20 @@ namespace F1Gest.Services
             Noted dbNoted = GetAndValidateInvestigatedNoted(noted);
 
             if (participation == null)
-                throw new ServiceException("Participation cannot be null.");
+                throw new ServiceException("La participación no puede ser nula.");
 
             Participation dbParticipation = dal.GetById<Participation>(participation.Id);
             if (dbParticipation == null)
-                throw new ServiceException("Participation does not exist.");
+                throw new ServiceException("La participación seleccionada no existe.");
 
             if (!dbNoted.IsParticipantInvolved(dbParticipation))
-                throw new ServiceException("The selected driver is not involved in this event.");
+                throw new ServiceException("El piloto seleccionado no está implicado en este evento.");
 
             if (type == PenaltyType.NoFurtherAction)
-                throw new ServiceException("A penalty cannot have type NoFurtherAction.");
+                throw new ServiceException("Una sanción no puede ser de tipo NoFurtherAction.");
 
             if (application == PenaltyApplication.None)
-                throw new ServiceException("Penalty application must be Driver or Team.");
+                throw new ServiceException("La aplicación de la sanción debe ser Driver o Team.");
 
             Penalty penalty = new Penalty(application, type, dbNoted, dbParticipation);
             penalty.ServedDuringRace = servedDuringRace;

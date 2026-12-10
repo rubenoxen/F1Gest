@@ -136,7 +136,11 @@ namespace F1GestGUI
             this.Controls.Add(this.availableLabel);
             this.Controls.Add(this.racesComboBox);
             this.Controls.Add(this.raceLabel);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "RegisterDriverRaceForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Inscribir piloto en carrera";
             this.ResumeLayout(false);
             this.PerformLayout();

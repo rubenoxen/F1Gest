@@ -28,11 +28,18 @@ namespace F1GestGUI
 
         private void ReviewEventForm_Load(object sender, EventArgs e)
         {
+            tablaEventos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
             tablaEventos.Columns.Add("Vuelta", "Vuelta");
             tablaEventos.Columns.Add("FechaHora", "Fecha y hora");
-            tablaEventos.Columns.Add("Descripcion", "Descripción");
             tablaEventos.Columns.Add("Tipo", "Tipo");
             tablaEventos.Columns.Add("Pilotos", "Pilotos");
+            tablaEventos.Columns.Add("Descripcion", "Descripción");
+
+            tablaEventos.Columns["Vuelta"].Width = 55;
+            tablaEventos.Columns["FechaHora"].Width = 130;
+            tablaEventos.Columns["Tipo"].Width = 105;
+            tablaEventos.Columns["Pilotos"].Width = 120;
+            tablaEventos.Columns["Descripcion"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
 
             comboCarrera.DataSource = service.GetAllRaces();
         }
@@ -79,7 +86,7 @@ namespace F1GestGUI
                     pilotos += p.Contract.Driver.Code + " ";
                 }
                 tablaEventos.Rows.Add(n.Lap, n.TimeStamp.ToString("dd/MM/yyyy HH:mm:ss"),
-                                      n.Description, n.IncidentType, pilotos);
+                                      n.IncidentType, pilotos.Trim(), n.Description);
             }
         }
 
@@ -87,7 +94,7 @@ namespace F1GestGUI
         {
             if (tablaEventos.CurrentRow == null)
             {
-                MessageBox.Show(this, "Selecciona un evento.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, "Selecciona un evento.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 

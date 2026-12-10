@@ -159,9 +159,9 @@ namespace F1GestGUI
             // 
             // exitButton
             // 
-            this.exitButton.Location = new System.Drawing.Point(497, 302);
+            this.exitButton.Location = new System.Drawing.Point(490, 304);
             this.exitButton.Name = "exitButton";
-            this.exitButton.Size = new System.Drawing.Size(75, 23);
+            this.exitButton.Size = new System.Drawing.Size(86, 26);
             this.exitButton.TabIndex = 1;
             this.exitButton.Text = "Salir";
             this.exitButton.UseVisualStyleBackColor = true;
@@ -171,11 +171,14 @@ namespace F1GestGUI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(596, 348);
+            this.ClientSize = new System.Drawing.Size(600, 350);
             this.Controls.Add(this.exitButton);
             this.Controls.Add(this.menuStrip1);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MainMenuStrip = this.menuStrip1;
+            this.MaximizeBox = false;
             this.Name = "F1GestApp";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "F1Gest";
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();

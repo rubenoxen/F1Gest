@@ -106,7 +106,7 @@ namespace F1GestGUI
             if (race == null || driver == null)
             {
                 MessageBox.Show(this, "Selecciona una carrera y un piloto disponible.",
-                    "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -129,7 +129,7 @@ namespace F1GestGUI
             if (race == null || driver == null)
             {
                 MessageBox.Show(this, "Selecciona una carrera y un piloto inscrito.",
-                    "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 

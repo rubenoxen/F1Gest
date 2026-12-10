@@ -145,7 +145,7 @@ namespace F1GestGUI
             // 
             this.hireButton.Location = new System.Drawing.Point(302, 244);
             this.hireButton.Name = "hireButton";
-            this.hireButton.Size = new System.Drawing.Size(86, 25);
+            this.hireButton.Size = new System.Drawing.Size(86, 26);
             this.hireButton.TabIndex = 11;
             this.hireButton.Text = "Contratar";
             this.hireButton.UseVisualStyleBackColor = true;
@@ -155,7 +155,7 @@ namespace F1GestGUI
             // 
             this.closeButton.Location = new System.Drawing.Point(398, 244);
             this.closeButton.Name = "closeButton";
-            this.closeButton.Size = new System.Drawing.Size(86, 25);
+            this.closeButton.Size = new System.Drawing.Size(86, 26);
             this.closeButton.TabIndex = 12;
             this.closeButton.Text = "Cerrar";
             this.closeButton.UseVisualStyleBackColor = true;
@@ -165,7 +165,7 @@ namespace F1GestGUI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(514, 298);
+            this.ClientSize = new System.Drawing.Size(514, 294);
             this.Controls.Add(this.closeButton);
             this.Controls.Add(this.hireButton);
             this.Controls.Add(this.roleComboBox);
@@ -179,7 +179,11 @@ namespace F1GestGUI
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "HireDriverForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Contratar piloto";
             this.ResumeLayout(false);
             this.PerformLayout();

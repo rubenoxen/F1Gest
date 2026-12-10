@@ -105,7 +105,7 @@ namespace F1GestGUI
             this.timeStampColumn.HeaderText = "Fecha y hora";
             this.timeStampColumn.Name = "timeStampColumn";
             this.timeStampColumn.ReadOnly = true;
-            this.timeStampColumn.Width = 125;
+            this.timeStampColumn.Width = 130;
             // 
             // driverCodeColumn
             // 
@@ -137,7 +137,7 @@ namespace F1GestGUI
             this.typeColumn.HeaderText = "Sanción";
             this.typeColumn.Name = "typeColumn";
             this.typeColumn.ReadOnly = true;
-            this.typeColumn.Width = 115;
+            this.typeColumn.Width = 120;
             // 
             // servedColumn
             // 
@@ -167,7 +167,9 @@ namespace F1GestGUI
             this.Controls.Add(this.penaltiesDataGridView);
             this.Controls.Add(this.racesComboBox);
             this.Controls.Add(this.raceLabel);
+            this.MinimumSize = new System.Drawing.Size(816, 489);
             this.Name = "ListPenalizedDriversForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Listado de pilotos sancionados";
             ((System.ComponentModel.ISupportInitialize)(this.penaltiesDataGridView)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.penaltiesBindingSource)).EndInit();

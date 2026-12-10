@@ -28,8 +28,9 @@ namespace F1GestGUI
         {
             dgvEvents.MultiSelect = false;
             dgvEvents.ReadOnly = true;
+            dgvEvents.RowHeadersVisible = false;
             dgvEvents.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvEvents.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvEvents.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
 
             cmbRaces.FormattingEnabled = true;
             cmbRaces.Format += (s, ev) =>
@@ -76,21 +77,39 @@ namespace F1GestGUI
                     }
 
                     if (dgvEvents.Columns["Lap"] != null)
+                    {
                         dgvEvents.Columns["Lap"].HeaderText = "Vuelta";
+                        dgvEvents.Columns["Lap"].DisplayIndex = 0;
+                        dgvEvents.Columns["Lap"].Width = 55;
+                    }
 
                     if (dgvEvents.Columns["TimeStamp"] != null)
                     {
                         dgvEvents.Columns["TimeStamp"].HeaderText = "Fecha y hora";
                         dgvEvents.Columns["TimeStamp"].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm:ss";
+                        dgvEvents.Columns["TimeStamp"].DisplayIndex = 1;
+                        dgvEvents.Columns["TimeStamp"].Width = 130;
+                    }
+
+                    if (dgvEvents.Columns["IncidentType"] != null)
+                    {
+                        dgvEvents.Columns["IncidentType"].HeaderText = "Tipo";
+                        dgvEvents.Columns["IncidentType"].DisplayIndex = 2;
+                        dgvEvents.Columns["IncidentType"].Width = 105;
+                    }
+                    else if (dgvEvents.Columns["Type"] != null)
+                    {
+                        dgvEvents.Columns["Type"].HeaderText = "Tipo";
+                        dgvEvents.Columns["Type"].DisplayIndex = 2;
+                        dgvEvents.Columns["Type"].Width = 105;
                     }
 
                     if (dgvEvents.Columns["Description"] != null)
+                    {
                         dgvEvents.Columns["Description"].HeaderText = "Descripción";
-
-                    if (dgvEvents.Columns["IncidentType"] != null)
-                        dgvEvents.Columns["IncidentType"].HeaderText = "Tipo";
-                    else if (dgvEvents.Columns["Type"] != null)
-                        dgvEvents.Columns["Type"].HeaderText = "Tipo";
+                        dgvEvents.Columns["Description"].DisplayIndex = 3;
+                        dgvEvents.Columns["Description"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+                    }
 
                     UpdateParticipantsList();
                 }

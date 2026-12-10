@@ -30,135 +30,143 @@ namespace F1GestGUI
         {
             this.lblRaceInfo = new System.Windows.Forms.Label();
             this.lblEventInfo = new System.Windows.Forms.Label();
-            this.cmbPenaltyType = new System.Windows.Forms.ComboBox();
+            this.label1 = new System.Windows.Forms.Label();
             this.cmbParticipant = new System.Windows.Forms.ComboBox();
+            this.label2 = new System.Windows.Forms.Label();
+            this.cmbPenaltyType = new System.Windows.Forms.ComboBox();
+            this.label3 = new System.Windows.Forms.Label();
             this.cmbApplication = new System.Windows.Forms.ComboBox();
             this.checkServeDuringRace = new System.Windows.Forms.CheckBox();
             this.btnApply = new System.Windows.Forms.Button();
             this.btnCancel = new System.Windows.Forms.Button();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // lblRaceInfo
             // 
             this.lblRaceInfo.AutoSize = true;
-            this.lblRaceInfo.Location = new System.Drawing.Point(25, 29);
+            this.lblRaceInfo.Location = new System.Drawing.Point(24, 20);
+            this.lblRaceInfo.MaximumSize = new System.Drawing.Size(472, 0);
             this.lblRaceInfo.Name = "lblRaceInfo";
-            this.lblRaceInfo.Size = new System.Drawing.Size(35, 13);
+            this.lblRaceInfo.Size = new System.Drawing.Size(44, 13);
             this.lblRaceInfo.TabIndex = 0;
-            this.lblRaceInfo.Text = "label1";
+            this.lblRaceInfo.Text = "Carrera:";
             // 
             // lblEventInfo
             // 
             this.lblEventInfo.AutoSize = true;
-            this.lblEventInfo.Location = new System.Drawing.Point(25, 51);
+            this.lblEventInfo.Location = new System.Drawing.Point(24, 42);
+            this.lblEventInfo.MaximumSize = new System.Drawing.Size(472, 34);
             this.lblEventInfo.Name = "lblEventInfo";
-            this.lblEventInfo.Size = new System.Drawing.Size(35, 13);
+            this.lblEventInfo.Size = new System.Drawing.Size(41, 13);
             this.lblEventInfo.TabIndex = 1;
-            this.lblEventInfo.Text = "label2";
+            this.lblEventInfo.Text = "Evento:";
             // 
-            // cmbPenaltyType
+            // label1
             // 
-            this.cmbPenaltyType.FormattingEnabled = true;
-            this.cmbPenaltyType.Location = new System.Drawing.Point(127, 120);
-            this.cmbPenaltyType.Name = "cmbPenaltyType";
-            this.cmbPenaltyType.Size = new System.Drawing.Size(320, 21);
-            this.cmbPenaltyType.TabIndex = 2;
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(24, 92);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(84, 13);
+            this.label1.TabIndex = 2;
+            this.label1.Text = "Piloto implicado:";
             // 
             // cmbParticipant
             // 
+            this.cmbParticipant.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbParticipant.FormattingEnabled = true;
-            this.cmbParticipant.Location = new System.Drawing.Point(127, 93);
+            this.cmbParticipant.Location = new System.Drawing.Point(135, 89);
             this.cmbParticipant.Name = "cmbParticipant";
-            this.cmbParticipant.Size = new System.Drawing.Size(320, 21);
+            this.cmbParticipant.Size = new System.Drawing.Size(360, 21);
             this.cmbParticipant.TabIndex = 3;
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(24, 126);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(86, 13);
+            this.label2.TabIndex = 4;
+            this.label2.Text = "Tipo de sanción:";
+            // 
+            // cmbPenaltyType
+            // 
+            this.cmbPenaltyType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbPenaltyType.FormattingEnabled = true;
+            this.cmbPenaltyType.Location = new System.Drawing.Point(135, 123);
+            this.cmbPenaltyType.Name = "cmbPenaltyType";
+            this.cmbPenaltyType.Size = new System.Drawing.Size(360, 21);
+            this.cmbPenaltyType.TabIndex = 5;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(24, 160);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(59, 13);
+            this.label3.TabIndex = 6;
+            this.label3.Text = "Aplicación:";
             // 
             // cmbApplication
             // 
+            this.cmbApplication.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbApplication.FormattingEnabled = true;
-            this.cmbApplication.Location = new System.Drawing.Point(127, 147);
+            this.cmbApplication.Location = new System.Drawing.Point(135, 157);
             this.cmbApplication.Name = "cmbApplication";
-            this.cmbApplication.Size = new System.Drawing.Size(320, 21);
-            this.cmbApplication.TabIndex = 4;
+            this.cmbApplication.Size = new System.Drawing.Size(360, 21);
+            this.cmbApplication.TabIndex = 7;
             // 
             // checkServeDuringRace
             // 
             this.checkServeDuringRace.AutoSize = true;
-            this.checkServeDuringRace.Location = new System.Drawing.Point(127, 174);
+            this.checkServeDuringRace.Location = new System.Drawing.Point(135, 192);
             this.checkServeDuringRace.Name = "checkServeDuringRace";
             this.checkServeDuringRace.Size = new System.Drawing.Size(155, 17);
-            this.checkServeDuringRace.TabIndex = 5;
+            this.checkServeDuringRace.TabIndex = 8;
             this.checkServeDuringRace.Text = "Cumplido durante la carrera";
             this.checkServeDuringRace.UseVisualStyleBackColor = true;
             // 
             // btnApply
             // 
-            this.btnApply.Location = new System.Drawing.Point(327, 215);
+            this.btnApply.Location = new System.Drawing.Point(285, 232);
             this.btnApply.Name = "btnApply";
-            this.btnApply.Size = new System.Drawing.Size(120, 23);
-            this.btnApply.TabIndex = 6;
+            this.btnApply.Size = new System.Drawing.Size(115, 26);
+            this.btnApply.TabIndex = 9;
             this.btnApply.Text = "Aplicar castigo";
             this.btnApply.UseVisualStyleBackColor = true;
             this.btnApply.Click += new System.EventHandler(this.btnApply_Click);
             // 
             // btnCancel
             // 
-            this.btnCancel.Location = new System.Drawing.Point(231, 215);
+            this.btnCancel.Location = new System.Drawing.Point(409, 232);
             this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Size = new System.Drawing.Size(90, 23);
-            this.btnCancel.TabIndex = 7;
+            this.btnCancel.Size = new System.Drawing.Size(86, 26);
+            this.btnCancel.TabIndex = 10;
             this.btnCancel.Text = "Cancelar";
             this.btnCancel.UseVisualStyleBackColor = true;
-            this.btnCancel.Click += new System.EventHandler(this.button2_Click);
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(25, 96);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(84, 13);
-            this.label1.TabIndex = 8;
-            this.label1.Text = "Piloto Implicado:";
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(25, 123);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(88, 13);
-            this.label2.TabIndex = 9;
-            this.label2.Text = "Tipo de Sanción:";
-            this.label2.Click += new System.EventHandler(this.label2_Click);
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(25, 150);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(59, 13);
-            this.label3.TabIndex = 10;
-            this.label3.Text = "Aplicación:";
+            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
             // PenalizeEventForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(482, 305);
-            this.Controls.Add(this.label3);
-            this.Controls.Add(this.label2);
-            this.Controls.Add(this.label1);
+            this.ClientSize = new System.Drawing.Size(520, 280);
             this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.btnApply);
             this.Controls.Add(this.checkServeDuringRace);
             this.Controls.Add(this.cmbApplication);
-            this.Controls.Add(this.cmbParticipant);
+            this.Controls.Add(this.label3);
             this.Controls.Add(this.cmbPenaltyType);
+            this.Controls.Add(this.label2);
+            this.Controls.Add(this.cmbParticipant);
+            this.Controls.Add(this.label1);
             this.Controls.Add(this.lblEventInfo);
             this.Controls.Add(this.lblRaceInfo);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "PenalizeEventForm";
-            this.Text = "Penalizar Evento";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "Penalizar evento";
             this.Load += new System.EventHandler(this.PenalizeEventForm_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -169,14 +177,14 @@ namespace F1GestGUI
 
         private System.Windows.Forms.Label lblRaceInfo;
         private System.Windows.Forms.Label lblEventInfo;
-        private System.Windows.Forms.ComboBox cmbPenaltyType;
+        private System.Windows.Forms.Label label1;
         private System.Windows.Forms.ComboBox cmbParticipant;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.ComboBox cmbPenaltyType;
+        private System.Windows.Forms.Label label3;
         private System.Windows.Forms.ComboBox cmbApplication;
         private System.Windows.Forms.CheckBox checkServeDuringRace;
         private System.Windows.Forms.Button btnApply;
         private System.Windows.Forms.Button btnCancel;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label label3;
     }
 }

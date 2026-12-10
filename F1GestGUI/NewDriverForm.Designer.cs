@@ -122,9 +122,9 @@ namespace F1GestGUI
             // 
             // addButton
             // 
-            this.addButton.Location = new System.Drawing.Point(214, 206);
+            this.addButton.Location = new System.Drawing.Point(200, 206);
             this.addButton.Name = "addButton";
-            this.addButton.Size = new System.Drawing.Size(81, 25);
+            this.addButton.Size = new System.Drawing.Size(86, 26);
             this.addButton.TabIndex = 8;
             this.addButton.Text = "Añadir";
             this.addButton.UseVisualStyleBackColor = true;
@@ -132,9 +132,9 @@ namespace F1GestGUI
             // 
             // cancelButton
             // 
-            this.cancelButton.Location = new System.Drawing.Point(301, 206);
+            this.cancelButton.Location = new System.Drawing.Point(296, 206);
             this.cancelButton.Name = "cancelButton";
-            this.cancelButton.Size = new System.Drawing.Size(81, 25);
+            this.cancelButton.Size = new System.Drawing.Size(86, 26);
             this.cancelButton.TabIndex = 9;
             this.cancelButton.Text = "Cancelar";
             this.cancelButton.UseVisualStyleBackColor = true;
@@ -144,7 +144,7 @@ namespace F1GestGUI
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(424, 261);
+            this.ClientSize = new System.Drawing.Size(424, 256);
             this.Controls.Add(this.cancelButton);
             this.Controls.Add(this.addButton);
             this.Controls.Add(this.numberNumericUpDown);
@@ -155,7 +155,11 @@ namespace F1GestGUI
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "NewDriverForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Nuevo piloto";
             ((System.ComponentModel.ISupportInitialize)(this.numberNumericUpDown)).EndInit();
             this.ResumeLayout(false);

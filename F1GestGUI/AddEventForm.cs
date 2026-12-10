@@ -61,7 +61,7 @@ namespace F1GestGUI
         {
             if (comboCarrera.SelectedItem == null)
             {
-                MessageBox.Show(this, "Selecciona una carrera.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, "Selecciona una carrera.", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
