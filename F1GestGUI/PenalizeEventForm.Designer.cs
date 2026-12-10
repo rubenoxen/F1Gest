@@ -44,7 +44,7 @@ namespace F1GestGUI
             // lblRaceInfo
             // 
             this.lblRaceInfo.AutoSize = true;
-            this.lblRaceInfo.Location = new System.Drawing.Point(49, 32);
+            this.lblRaceInfo.Location = new System.Drawing.Point(25, 29);
             this.lblRaceInfo.Name = "lblRaceInfo";
             this.lblRaceInfo.Size = new System.Drawing.Size(35, 13);
             this.lblRaceInfo.TabIndex = 0;
@@ -53,7 +53,7 @@ namespace F1GestGUI
             // lblEventInfo
             // 
             this.lblEventInfo.AutoSize = true;
-            this.lblEventInfo.Location = new System.Drawing.Point(49, 56);
+            this.lblEventInfo.Location = new System.Drawing.Point(25, 51);
             this.lblEventInfo.Name = "lblEventInfo";
             this.lblEventInfo.Size = new System.Drawing.Size(35, 13);
             this.lblEventInfo.TabIndex = 1;
@@ -116,29 +116,30 @@ namespace F1GestGUI
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(69, 96);
+            this.label1.Location = new System.Drawing.Point(25, 96);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(35, 13);
+            this.label1.Size = new System.Drawing.Size(84, 13);
             this.label1.TabIndex = 8;
-            this.label1.Text = "label1";
+            this.label1.Text = "Piloto Implicado:";
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(69, 123);
+            this.label2.Location = new System.Drawing.Point(25, 123);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(35, 13);
+            this.label2.Size = new System.Drawing.Size(88, 13);
             this.label2.TabIndex = 9;
-            this.label2.Text = "label2";
+            this.label2.Text = "Tipo de Sanción:";
+            this.label2.Click += new System.EventHandler(this.label2_Click);
             // 
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(69, 150);
+            this.label3.Location = new System.Drawing.Point(25, 150);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(35, 13);
+            this.label3.Size = new System.Drawing.Size(59, 13);
             this.label3.TabIndex = 10;
-            this.label3.Text = "label3";
+            this.label3.Text = "Aplicación:";
             // 
             // PenalizeEventForm
             // 
@@ -157,7 +158,7 @@ namespace F1GestGUI
             this.Controls.Add(this.lblEventInfo);
             this.Controls.Add(this.lblRaceInfo);
             this.Name = "PenalizeEventForm";
-            this.Text = "f";
+            this.Text = "Penalizar Evento";
             this.Load += new System.EventHandler(this.PenalizeEventForm_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
