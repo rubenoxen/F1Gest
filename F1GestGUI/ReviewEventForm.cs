@@ -28,10 +28,10 @@ namespace F1GestGUI
 
         private void ReviewEventForm_Load(object sender, EventArgs e)
         {
-            tablaEventos.Columns.Add("Instante", "Instante");
             tablaEventos.Columns.Add("Vuelta", "Vuelta");
-            tablaEventos.Columns.Add("Tipo", "Tipo");
+            tablaEventos.Columns.Add("FechaHora", "Fecha y hora");
             tablaEventos.Columns.Add("Descripcion", "Descripción");
+            tablaEventos.Columns.Add("Tipo", "Tipo");
             tablaEventos.Columns.Add("Pilotos", "Pilotos");
 
             comboCarrera.DataSource = service.GetAllRaces();
@@ -45,7 +45,7 @@ namespace F1GestGUI
         private void comboCarrera_Format(object sender, ListControlConvertEventArgs e)
         {
             Race carrera = (Race)e.ListItem;
-            e.Value = carrera.Circuit.Name + " - " + carrera.Date.ToShortDateString();
+            e.Value = carrera.Circuit.Name + " (" + carrera.Date.ToString("dd/MM/yyyy") + ")";
         }
 
         private void botonInvestigar_Click(object sender, EventArgs e)
@@ -56,6 +56,11 @@ namespace F1GestGUI
         private void botonNoInvestigar_Click(object sender, EventArgs e)
         {
             Revisar(false);
+        }
+
+        private void botonCerrar_Click(object sender, EventArgs e)
+        {
+            Close();
         }
 
         private void CargarEventos()
@@ -73,7 +78,8 @@ namespace F1GestGUI
                 {
                     pilotos += p.Contract.Driver.Code + " ";
                 }
-                tablaEventos.Rows.Add(n.TimeStamp, n.Lap, n.IncidentType, n.Description, pilotos);
+                tablaEventos.Rows.Add(n.Lap, n.TimeStamp.ToString("dd/MM/yyyy HH:mm:ss"),
+                                      n.Description, n.IncidentType, pilotos);
             }
         }
 
@@ -81,7 +87,7 @@ namespace F1GestGUI
         {
             if (tablaEventos.CurrentRow == null)
             {
-                MessageBox.Show("Selecciona un evento");
+                MessageBox.Show(this, "Selecciona un evento.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -90,7 +96,7 @@ namespace F1GestGUI
             try
             {
                 service.ReviewNoted(evento, investigar);
-                MessageBox.Show("Evento revisado");
+                MessageBox.Show(this, "Evento revisado.", "Revisar evento", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 CargarEventos();
             }
             catch (ServiceException ex)
@@ -98,5 +104,6 @@ namespace F1GestGUI
                 MessageBox.Show(this, ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
     }
 }

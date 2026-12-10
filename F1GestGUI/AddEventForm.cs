@@ -48,7 +48,7 @@ namespace F1GestGUI
         private void comboCarrera_Format(object sender, ListControlConvertEventArgs e)
         {
             Race carrera = (Race)e.ListItem;
-            e.Value = carrera.Circuit.Name + " - " + carrera.Date.ToShortDateString();
+            e.Value = carrera.Circuit.Name + " (" + carrera.Date.ToString("dd/MM/yyyy") + ")";
         }
 
         private void listaPilotos_Format(object sender, ListControlConvertEventArgs e)
@@ -59,6 +59,12 @@ namespace F1GestGUI
 
         private void botonAñadir_Click(object sender, EventArgs e)
         {
+            if (comboCarrera.SelectedItem == null)
+            {
+                MessageBox.Show(this, "Selecciona una carrera.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
             Race carrera = (Race)comboCarrera.SelectedItem;
 
             List<Participation> pilotos = new List<Participation>();
@@ -71,14 +77,24 @@ namespace F1GestGUI
             {
                 service.AddEvent(carrera, pilotos, fechaEvento.Value, textoDescripcion.Text,
                                  (int)numeroVuelta.Value, (IncidentType)comboTipo.SelectedItem);
-                MessageBox.Show("Evento guardado");
+                MessageBox.Show(this, "Evento guardado.", "Añadir evento", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
                 textoDescripcion.Clear();
                 numeroVuelta.Value = 0;
+                for (int i = 0; i < listaPilotos.Items.Count; i++)
+                {
+                    listaPilotos.SetItemChecked(i, false);
+                }
             }
             catch (ServiceException ex)
             {
                 MessageBox.Show(this, ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void botonCerrar_Click(object sender, EventArgs e)
+        {
+            Close();
         }
     }
 }
